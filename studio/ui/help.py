@@ -9,7 +9,8 @@ from ..help_messages import MESSAGES,find_message,search_messages
 from .help_content import HelpBrowser,VISUAL_ROOT
 
 # Guides are Markdown documents from the docs folder, shown in the same window as topics.
-GUIDES=(('doc:user-guide.md','User guide'),('doc:message-reference.md','Troubleshooting guide'),('doc:whats-new.md',"What's new"),('shortcuts','Keyboard shortcuts'))
+GUIDES=(('doc:quickstart.md','Quickstart'),('doc:user-guide.md','User guide'),
+        ('doc:message-reference.md','Troubleshooting guide'),('doc:whats-new.md',"What's new"),('shortcuts','Keyboard shortcuts'))
 SEARCH_LIMIT=80
 _SENTENCE=re.compile(r'(?<=[.!?])\s+(?=[A-Z0-9"(])')
 # Pointer gestures of the layout canvas; the key bindings themselves come from the keymap.

@@ -4,9 +4,7 @@ This Windows x64 alpha is for testing lens design, analysis and GPU previews. Sa
 
 ## Install and try it
 
-1. Clone the repository or extract the source ZIP. Follow the [Windows build instructions](../README.md#build-from-source). The CPU build works without the NVIDIA SDKs.
-2. Start the editor with `./run.ps1`. For image previews and exports, build the GPU libraries locally with `./build-gpu.ps1` before launching.
-3. Open **File > New from example…** and choose **Double Gauss study**. Switch **Layout** to **3D** to inspect the elements. Follow the [tester walkthrough](TESTER-QUICKSTART.md) to try editing, saving and exporting.
+The [quickstart](quickstart.md) covers the Windows source build and your first saved lens. You can complete it on the CPU. For image previews and exports, follow the [GPU build instructions](../README.md#build-from-source). The [tester walkthrough](TESTER-QUICKSTART.md) covers all six workspaces.
 
 ## What to test
 

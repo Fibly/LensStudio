@@ -1,4 +1,6 @@
-# Lens Studio 0.16.0-alpha.1 quick start
+# Lens Studio 0.16.0-alpha.1 tester walkthrough
+
+For a first project, start with the [new user quickstart](quickstart.md).
 
 Read the [alpha limits](alpha.md) before working on an existing project. Keep a backup of the original.
 

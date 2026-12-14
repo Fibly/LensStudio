@@ -38,6 +38,17 @@ def test_search_finds_words_inside_the_delivered_user_guide(help_window, tmp_pat
         dialog.close()
 
 
+def test_quickstart_is_searchable_and_links_back_to_the_user_guide(help_window):
+    assert 'doc:quickstart.md' in help_window.keys
+    help_window.search.setText('quickstart')
+    assert help_window.current == 'doc:quickstart.md'
+    assert 'Double Gauss study' in help_window.body.toPlainText()
+    help_window.body.anchorClicked.emit(QUrl('user-guide.md'))
+    assert help_window.body.current_document.name == 'user-guide.md'
+    help_window.back.click()
+    assert help_window.body.current_document.name == 'quickstart.md'
+
+
 def test_search_accepts_punctuation_from_a_normal_question(help_window):
     help_window.search.setText('clear aperture?')
     assert 'aperture' in help_window.keys

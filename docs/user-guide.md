@@ -1,5 +1,7 @@
 # User guide
 
+New to Lens Studio? Follow the [quickstart](quickstart.md) to edit a sample lens, check the focal length and save your first project.
+
 Choose **Start here** at the top right to open an example, find a window or jump to focus and image settings. Switching workspaces keeps the same design open. You can edit and analyze a lens on the CPU. Rendering an image requires a compatible NVIDIA GPU.
 
 ## Your first lens

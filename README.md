@@ -2,22 +2,17 @@
 
 Design a camera lens, trace rays through the glass, and see how curvature and spacing change the image.
 
-**Windows x64** · **0.16.0-alpha.1** · [Build from source](#build-from-source) · [Release notes](docs/alpha.md) · [User guide](docs/user-guide.md)
+**Windows x64** · **0.16.0-alpha.1** · [Quickstart](docs/quickstart.md) · [Build from source](#build-from-source) · [Release notes](docs/alpha.md) · [User guide](docs/user-guide.md)
 
 ![Double Gauss study in Lens Studio. The 3D layout shows rays passing through six elements to the sensor. The focus chart below shows the resulting image.](docs/images/studio-layout.png)
 
 ## Get started
 
-You can edit lenses and run optical analyses on the CPU. **Image previews and image exports require a compatible NVIDIA GPU and driver.** This is an experimental build. Save a copy of existing projects before editing them.
+[**Quickstart · Your first lens**](docs/quickstart.md) walks you through the Windows source build, a first edit to the Double Gauss study and saving your own `.lens` project. You can follow the whole guide on the CPU.
 
-This alpha is distributed as source. [Build the application](#build-from-source) once, then use `./run.ps1` to open the editor. The CPU build is enough to explore the lens layout, edit surfaces, and measure optical performance.
+**Image previews and image exports require a compatible NVIDIA GPU and driver.** This is an experimental build. Save a copy of existing projects before editing them.
 
-### Try the lens in the screenshot
-
-1. Choose **File > New from example…**, select **Double Gauss study** and click **Create**. In **Layout**, switch the view from **YZ** to **3D**. Drag with the middle mouse button to orbit.
-2. Open **Design** and select the first surface. In **Properties**, look at the radius and thickness. The lines in **Layout** show where the rays meet relative to the sensor.
-3. In **Look**, select **Chart** and **Fast**, then choose **Compare > Hold current image**. Without a GPU, open **Analyze** and check the spot diagram instead.
-4. Change the front radius and compare the result. Press **Ctrl+Z** to undo the edit or **Ctrl+S** to save a `.lens` project.
+To try the view above, choose **File > New from example…**, select **Double Gauss study** and click **Create**. In **Layout**, switch **YZ** to **3D**. Drag with the middle mouse button to orbit.
 
 Press **F1** over a control for help or **Ctrl+K** to find a command. The [tester walkthrough](docs/TESTER-QUICKSTART.md) covers all six workspaces and explains how to report a problem.
 

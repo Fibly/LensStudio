@@ -1,0 +1,3 @@
+# Install alongside the pinned application environment, for source-only training.
+threadpoolctl==3.6.0
+scikit-learn==1.9.1

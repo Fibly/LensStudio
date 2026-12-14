@@ -1,0 +1,1642 @@
+{
+  "scope": "Independent real-case regressions; no numerical budget change.",
+  "reference_sha256": "6ab0350970cd08d5d9f167a3118a11d14840e7b6aa22942112b5555513d4084b",
+  "projects": {
+    "gauss_decentred_flare": {
+      "schema": 4,
+      "name": "Double Gauss study",
+      "surfaces": [
+        {
+          "radius": 55,
+          "thickness": 4,
+          "aperture": 9,
+          "material": "Crown",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "a99cfbf4c4bf4b03bc27e139439634c4",
+          "decenter": [
+            3.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 180,
+          "thickness": 2,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "0230da8c327a4a409f8374f150c861e1",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 30,
+          "thickness": 5,
+          "aperture": 9,
+          "material": "Crown",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "77b1baa256554e318eceac95207b81bf",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 80,
+          "thickness": 0.2,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "f875b659af6446999422d86d3cdb14d2",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 80,
+          "thickness": 2,
+          "aperture": 9,
+          "material": "Flint",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "063b079a59c24eb2adb9804ed37b2ff2",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 24,
+          "thickness": 6.0,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "0898fb369d5545269ea7c774e8d9f589",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 0,
+          "thickness": 6.0,
+          "aperture": 7.4,
+          "material": "Air",
+          "kind": "stop",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "25b69ab7886544d5ad97656ea18d83b8",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -24,
+          "thickness": 2,
+          "aperture": 9,
+          "material": "Flint",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "78fadc71e5b540ebb6cf8f5aec8120b8",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -80,
+          "thickness": 0.2,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "81e61fdd68154c119a2cc9d7e1ccc397",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -80,
+          "thickness": 5,
+          "aperture": 9,
+          "material": "Crown",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "a85f82e5ef914a438a09d0b131af32ca",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -30,
+          "thickness": 2,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "9e976e5131b346dda73e7a50b94b4bb4",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -180,
+          "thickness": 4,
+          "aperture": 9,
+          "material": "Crown",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "08432b55158842a8884c542db17ae3de",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -55,
+          "thickness": 0,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "9bbc2a4d3ad5433a8c774d06f150c1b4",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        }
+      ],
+      "materials": {
+        "Air": {
+          "name": "Air",
+          "formula": "constant",
+          "coefficients": [
+            1.0
+          ],
+          "wavelength_range": [
+            0.38,
+            0.78
+          ],
+          "catalog": "User",
+          "metadata": {},
+          "index_offset": 0.0,
+          "dispersion_offset": 0.0,
+          "absorption": [],
+          "thermooptic": {}
+        },
+        "Glass": {
+          "name": "Glass",
+          "formula": "constant",
+          "coefficients": [
+            1.5
+          ],
+          "wavelength_range": [
+            0.38,
+            0.78
+          ],
+          "catalog": "User",
+          "metadata": {},
+          "index_offset": 0.0,
+          "dispersion_offset": 0.0,
+          "absorption": [],
+          "thermooptic": {}
+        },
+        "Crown": {
+          "name": "Crown",
+          "formula": "cauchy",
+          "coefficients": [
+            1.6043258020415243,
+            0.005411185630853458
+          ],
+          "wavelength_range": [
+            0.38,
+            0.78
+          ],
+          "catalog": "User",
+          "metadata": {},
+          "index_offset": 0.0,
+          "dispersion_offset": 0.0,
+          "absorption": [],
+          "thermooptic": {}
+        },
+        "Flint": {
+          "name": "Flint",
+          "formula": "cauchy",
+          "coefficients": [
+            1.6668187341604845,
+            0.011455130871766389
+          ],
+          "wavelength_range": [
+            0.38,
+            0.78
+          ],
+          "catalog": "User",
+          "metadata": {},
+          "index_offset": 0.0,
+          "dispersion_offset": 0.0,
+          "absorption": [],
+          "thermooptic": {}
+        }
+      },
+      "sensor_distance": 49.15254237,
+      "sensor_offset": 0.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "wavelengths": [
+        0.4861327,
+        0.5875618,
+        0.6562725
+      ],
+      "fields": [
+        0.0,
+        5.0,
+        10.0
+      ],
+      "configurations": [
+        {
+          "name": "Wide",
+          "position": 0.0,
+          "groups": {}
+        },
+        {
+          "name": "Tele",
+          "position": 1.0,
+          "groups": {}
+        }
+      ],
+      "zoom": 0.0,
+      "preview": {
+        "scene": "Flare bench",
+        "distance": 2000.0,
+        "light_x": 0.1,
+        "light_y": 0.05,
+        "exposure": 0.0,
+        "mode": "Fast preview",
+        "render_samples": 1024
+      },
+      "optimization": {
+        "focal_target": 50.0,
+        "variables": []
+      },
+      "snapshots": {},
+      "adapters": {},
+      "provenance": {
+        "design_family": "Double Gauss",
+        "source": "Original symmetric study template; not a commercial prescription",
+        "patent": "",
+        "notes": "Starting topology for optimization. Manufacturing readiness is unverified."
+      },
+      "focusing": {
+        "enabled": false,
+        "groups": [],
+        "samples": []
+      },
+      "jitter": {
+        "iterations": 300,
+        "seed": 42,
+        "radius_fraction": 0.1,
+        "glass_thickness_fraction": 0.1,
+        "air_gap_fraction": 0.15,
+        "max_new_aspheres": 2,
+        "asphere_penalty": 0.05,
+        "max_asphere_departure_mm": 0.05,
+        "min_edge_thickness_mm": 0.5,
+        "min_air_gap_mm": 0.05,
+        "max_surface_slope": 1.0,
+        "sample_grid": 11
+      },
+      "assemblies": [],
+      "analysis": {
+        "conjugate": "finite",
+        "fields": [],
+        "wavelength_weights": [],
+        "reference_wavelength": 0.5875618,
+        "backend": "auto",
+        "pupil_grid": 25,
+        "wave_pixels": 65
+      },
+      "stop_uid": "25b69ab7886544d5ad97656ea18d83b8",
+      "tolerancing": {
+        "variables": [],
+        "compensators": [],
+        "trials": 100,
+        "seed": 42
+      },
+      "links": [],
+      "parameter_rules": [],
+      "constraints": {
+        "enabled": false
+      },
+      "motion": {
+        "enabled": false,
+        "focus_factor": 0.0,
+        "laws": []
+      },
+      "coatings": {},
+      "physics": {
+        "coatings": false,
+        "polarization": false,
+        "absorption": false,
+        "thermal": false,
+        "radiometry": false,
+        "temperature_C": 20.0,
+        "pressure_Pa": 101325.0
+      },
+      "sensor_response": {},
+      "barrel": {
+        "enabled": false,
+        "visible": true,
+        "sections": []
+      }
+    },
+    "gauss_clipped_flare": {
+      "schema": 4,
+      "name": "Double Gauss study",
+      "surfaces": [
+        {
+          "radius": 55,
+          "thickness": 4,
+          "aperture": 9,
+          "material": "Crown",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "2c9e021ffae74f569a2df146040ff2be",
+          "decenter": [
+            3.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 180,
+          "thickness": 2,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "22dce1fa23784ca38437ea2fe25279fb",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 30,
+          "thickness": 5,
+          "aperture": 9,
+          "material": "Crown",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "4b34dc238fc24d4ab06d4a0198eed5b1",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 80,
+          "thickness": 0.2,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "86d57bb70f274856b4f719290a95c57f",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 80,
+          "thickness": 2,
+          "aperture": 9,
+          "material": "Flint",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "0d151d2cf6d74c7f94afbaa1d54034cd",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 24,
+          "thickness": 6.0,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "c817e7649ec94bb7a073680aebf20bd4",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": 0,
+          "thickness": 6.0,
+          "aperture": 7.4,
+          "material": "Air",
+          "kind": "stop",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "6502e990ed9c414fa53db27eb2812448",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -24,
+          "thickness": 2,
+          "aperture": 9,
+          "material": "Flint",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "5cc42dac9cda4982b4345d81cf928433",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -80,
+          "thickness": 0.2,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "4dec9055c1b04c83ae6c96f2f2f8c7a2",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -80,
+          "thickness": 5,
+          "aperture": 9,
+          "material": "Crown",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "7a023f70bc03436ab48542a384d6ca7e",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -30,
+          "thickness": 2,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "11427b8cbd2c48c697a26f60c49c1ab1",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -180,
+          "thickness": 4,
+          "aperture": 9,
+          "material": "Crown",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "ff809f211fc448d294fedeeaf7442a9f",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        },
+        {
+          "radius": -55,
+          "thickness": 0,
+          "aperture": 9,
+          "material": "Air",
+          "kind": "sphere",
+          "conic": 0.0,
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "group": "",
+          "reflectance": [],
+          "uid": "4702620b56594ea0bef2a55db35272ba",
+          "decenter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tilt": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coating": "",
+          "aperture_unbounded": false
+        }
+      ],
+      "materials": {
+        "Air": {
+          "name": "Air",
+          "formula": "constant",
+          "coefficients": [
+            1.0
+          ],
+          "wavelength_range": [
+            0.38,
+            0.78
+          ],
+          "catalog": "User",
+          "metadata": {},
+          "index_offset": 0.0,
+          "dispersion_offset": 0.0,
+          "absorption": [],
+          "thermooptic": {}
+        },
+        "Glass": {
+          "name": "Glass",
+          "formula": "constant",
+          "coefficients": [
+            1.5
+          ],
+          "wavelength_range": [
+            0.38,
+            0.78
+          ],
+          "catalog": "User",
+          "metadata": {},
+          "index_offset": 0.0,
+          "dispersion_offset": 0.0,
+          "absorption": [],
+          "thermooptic": {}
+        },
+        "Crown": {
+          "name": "Crown",
+          "formula": "cauchy",
+          "coefficients": [
+            1.6043258020415243,
+            0.005411185630853458
+          ],
+          "wavelength_range": [
+            0.38,
+            0.78
+          ],
+          "catalog": "User",
+          "metadata": {},
+          "index_offset": 0.0,
+          "dispersion_offset": 0.0,
+          "absorption": [],
+          "thermooptic": {}
+        },
+        "Flint": {
+          "name": "Flint",
+          "formula": "cauchy",
+          "coefficients": [
+            1.6668187341604845,
+            0.011455130871766389
+          ],
+          "wavelength_range": [
+            0.38,
+            0.78
+          ],
+          "catalog": "User",
+          "metadata": {},
+          "index_offset": 0.0,
+          "dispersion_offset": 0.0,
+          "absorption": [],
+          "thermooptic": {}
+        }
+      },
+      "sensor_distance": 49.15254237,
+      "sensor_offset": 0.0,
+      "sensor_width": 36.0,
+      "sensor_height": 24.0,
+      "wavelengths": [
+        0.4861327,
+        0.5875618,
+        0.6562725
+      ],
+      "fields": [
+        0.0,
+        5.0,
+        10.0
+      ],
+      "configurations": [
+        {
+          "name": "Wide",
+          "position": 0.0,
+          "groups": {}
+        },
+        {
+          "name": "Tele",
+          "position": 1.0,
+          "groups": {}
+        }
+      ],
+      "zoom": 0.0,
+      "preview": {
+        "scene": "Flare bench",
+        "distance": 2000.0,
+        "light_x": 0.25,
+        "light_y": 0.12,
+        "exposure": 0.0,
+        "mode": "Fast preview",
+        "render_samples": 1024
+      },
+      "optimization": {
+        "focal_target": 50.0,
+        "variables": []
+      },
+      "snapshots": {},
+      "adapters": {},
+      "provenance": {
+        "design_family": "Double Gauss",
+        "source": "Original symmetric study template; not a commercial prescription",
+        "patent": "",
+        "notes": "Starting topology for optimization. Manufacturing readiness is unverified."
+      },
+      "focusing": {
+        "enabled": false,
+        "groups": [],
+        "samples": []
+      },
+      "jitter": {
+        "iterations": 300,
+        "seed": 42,
+        "radius_fraction": 0.1,
+        "glass_thickness_fraction": 0.1,
+        "air_gap_fraction": 0.15,
+        "max_new_aspheres": 2,
+        "asphere_penalty": 0.05,
+        "max_asphere_departure_mm": 0.05,
+        "min_edge_thickness_mm": 0.5,
+        "min_air_gap_mm": 0.05,
+        "max_surface_slope": 1.0,
+        "sample_grid": 11
+      },
+      "assemblies": [],
+      "analysis": {
+        "conjugate": "finite",
+        "fields": [],
+        "wavelength_weights": [],
+        "reference_wavelength": 0.5875618,
+        "backend": "auto",
+        "pupil_grid": 25,
+        "wave_pixels": 65
+      },
+      "stop_uid": "6502e990ed9c414fa53db27eb2812448",
+      "tolerancing": {
+        "variables": [],
+        "compensators": [],
+        "trials": 100,
+        "seed": 42
+      },
+      "links": [],
+      "parameter_rules": [],
+      "constraints": {
+        "enabled": false
+      },
+      "motion": {
+        "enabled": false,
+        "focus_factor": 0.0,
+        "laws": []
+      },
+      "coatings": {},
+      "physics": {
+        "coatings": false,
+        "polarization": false,
+        "absorption": false,
+        "thermal": false,
+        "radiometry": false,
+        "temperature_C": 20.0,
+        "pressure_Pa": 101325.0
+      },
+      "sensor_response": {},
+      "barrel": {
+        "enabled": false,
+        "visible": true,
+        "sections": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "gauss_decentred_flare_28_640_fast",
+      "project": "gauss_decentred_flare",
+      "width": 640,
+      "height": 427,
+      "quality": "fast",
+      "reference": {
+        "path": [
+          9,
+          0
+        ],
+        "energy": [
+          7.074733848168102e-05,
+          6.475700904997506e-05,
+          5.908063226041192e-05
+        ],
+        "energy_relative_sem": [
+          9.08332555969244e-05,
+          9.161136976485162e-05,
+          0.00015037445671626178
+        ],
+        "centroid_norm_sem_px": [
+          0.00657527931778785,
+          0.013120157316088893
+        ],
+        "centroid_mean_px": [
+          [
+            163.79917762549772,
+            227.95239618029288
+          ],
+          [
+            327.5987324867879,
+            455.37003797840265
+          ]
+        ],
+        "unknown_fraction_max": 0.0,
+        "samples": 262144,
+        "replicates": 8,
+        "directory": "power-reference-decentred-18",
+        "identity_digest": "60078a405de3732919be5049f448921f8d681373c5d6f013e6b6247eee6b51b6",
+        "dimensions": [
+          [
+            640,
+            427
+          ],
+          [
+            1280,
+            853
+          ]
+        ],
+        "input_digest": "1ecf579ed40b4ccfc0a1802c4ef78f690845c1d2bc5c37aa40e47c005d11702e",
+        "frozen_transport_digest": "a078a6c0578676a763de168f54f5f31c4ddd55e9a8336c0e008aefb6f3f462b5"
+      }
+    },
+    {
+      "id": "gauss_decentred_flare_34_1280_fast",
+      "project": "gauss_decentred_flare",
+      "width": 1280,
+      "height": 853,
+      "quality": "fast",
+      "reference": {
+        "path": [
+          9,
+          7
+        ],
+        "energy": [
+          0.00010800441817806531,
+          0.00010878713268664855,
+          0.00010950441594946664
+        ],
+        "energy_relative_sem": [
+          3.777127377104042e-05,
+          3.7052618175032644e-05,
+          4.83818675795515e-05
+        ],
+        "centroid_norm_sem_px": [
+          0.005323274743648707,
+          0.01084675942904063
+        ],
+        "centroid_mean_px": [
+          [
+            134.97438712820343,
+            230.28255655860826
+          ],
+          [
+            269.9481213349192,
+            460.02597976316116
+          ]
+        ],
+        "unknown_fraction_max": 0.0,
+        "samples": 1048576,
+        "replicates": 8,
+        "directory": "power-reference-decentred-20-selected",
+        "identity_digest": "7c9cd8b8f74b5f26ce11adfe953a0bc1c3747c41cdd502bce2ca116e8cded839",
+        "dimensions": [
+          [
+            640,
+            427
+          ],
+          [
+            1280,
+            853
+          ]
+        ],
+        "input_digest": "1ecf579ed40b4ccfc0a1802c4ef78f690845c1d2bc5c37aa40e47c005d11702e",
+        "frozen_transport_digest": "a078a6c0578676a763de168f54f5f31c4ddd55e9a8336c0e008aefb6f3f462b5"
+      }
+    },
+    {
+      "id": "gauss_decentred_flare_24_1280_regular",
+      "project": "gauss_decentred_flare",
+      "width": 1280,
+      "height": 853,
+      "quality": "regular",
+      "reference": {
+        "path": [
+          8,
+          3
+        ],
+        "energy": [
+          5.211000387317301e-05,
+          5.048204195746297e-05,
+          4.8976327551704056e-05
+        ],
+        "energy_relative_sem": [
+          5.8862626960806635e-05,
+          3.351614178485006e-05,
+          6.292108493350824e-05
+        ],
+        "centroid_norm_sem_px": [
+          0.002768863009062033,
+          0.0052450117531053385
+        ],
+        "centroid_mean_px": [
+          [
+            66.66664066753684,
+            290.03011421882854
+          ],
+          [
+            133.33297281258103,
+            579.3821055703786
+          ]
+        ],
+        "unknown_fraction_max": 0.0,
+        "samples": 1048576,
+        "replicates": 8,
+        "directory": "power-reference-decentred-20-selected",
+        "identity_digest": "7c9cd8b8f74b5f26ce11adfe953a0bc1c3747c41cdd502bce2ca116e8cded839",
+        "dimensions": [
+          [
+            640,
+            427
+          ],
+          [
+            1280,
+            853
+          ]
+        ],
+        "input_digest": "1ecf579ed40b4ccfc0a1802c4ef78f690845c1d2bc5c37aa40e47c005d11702e",
+        "frozen_transport_digest": "a078a6c0578676a763de168f54f5f31c4ddd55e9a8336c0e008aefb6f3f462b5"
+      }
+    },
+    {
+      "id": "gauss_clipped_flare_3_640_fast",
+      "project": "gauss_clipped_flare",
+      "width": 640,
+      "height": 427,
+      "quality": "fast",
+      "reference": {
+        "path": [
+          3,
+          0
+        ],
+        "energy": [
+          3.747302652529219e-05,
+          3.9256791537824175e-05,
+          4.092295143870703e-05
+        ],
+        "energy_relative_sem": [
+          3.139764797542191e-05,
+          7.939947982070421e-05,
+          8.818856050232927e-05
+        ],
+        "centroid_norm_sem_px": [
+          0.007779363428791765,
+          0.015241849774390682
+        ],
+        "centroid_mean_px": [
+          [
+            215.08331104414776,
+            235.48107850920044
+          ],
+          [
+            430.1666578538463,
+            470.4105252582981
+          ]
+        ],
+        "unknown_fraction_max": 0.0,
+        "samples": 1048576,
+        "replicates": 8,
+        "directory": "power-reference-clipped-20-selected",
+        "identity_digest": "7c9cd8b8f74b5f26ce11adfe953a0bc1c3747c41cdd502bce2ca116e8cded839",
+        "dimensions": [
+          [
+            640,
+            427
+          ],
+          [
+            1280,
+            853
+          ]
+        ],
+        "input_digest": "4bccc4bb01e1707de3a4f4b9366015f2ad32a7d8609332d2b6780aefd93ce68a",
+        "frozen_transport_digest": "a078a6c0578676a763de168f54f5f31c4ddd55e9a8336c0e008aefb6f3f462b5"
+      }
+    },
+    {
+      "id": "gauss_clipped_flare_6_640_regular",
+      "project": "gauss_clipped_flare",
+      "width": 640,
+      "height": 427,
+      "quality": "regular",
+      "reference": {
+        "path": [
+          4,
+          0
+        ],
+        "energy": [
+          3.8748924205113355e-05,
+          4.098653504222245e-05,
+          4.309005276439831e-05
+        ],
+        "energy_relative_sem": [
+          3.395309611693247e-05,
+          2.8639637982925154e-05,
+          3.9498111542832696e-05
+        ],
+        "centroid_norm_sem_px": [
+          0.004385271467218559,
+          0.008822022243203343
+        ],
+        "centroid_mean_px": [
+          [
+            214.81134731626713,
+            236.33793400957325
+          ],
+          [
+            429.6229660053588,
+            472.12252496537997
+          ]
+        ],
+        "unknown_fraction_max": 0.0,
+        "samples": 4194304,
+        "replicates": 8,
+        "directory": "power-reference-clipped-22-selected",
+        "identity_digest": "7c9cd8b8f74b5f26ce11adfe953a0bc1c3747c41cdd502bce2ca116e8cded839",
+        "dimensions": [
+          [
+            640,
+            427
+          ],
+          [
+            1280,
+            853
+          ]
+        ],
+        "input_digest": "4bccc4bb01e1707de3a4f4b9366015f2ad32a7d8609332d2b6780aefd93ce68a",
+        "frozen_transport_digest": "a078a6c0578676a763de168f54f5f31c4ddd55e9a8336c0e008aefb6f3f462b5"
+      }
+    }
+  ]
+}

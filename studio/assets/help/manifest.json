@@ -1,0 +1,82 @@
+{
+  "kind": "explanatory diagrams; not simulated measurements",
+  "generator_sha256": "46f947e5b0eaf38594f3bbb63f248ab82060cc0c64943b655c21321e97045c57",
+  "files": {
+    "workspace-map": {
+      "svg": "600962afdb6c7113f9337a198b05f70a6656ca832afe5ec75d478c3e2b73651f",
+      "png": "5229b7c72cde587e067e8ac83acd3d4d26bd7e74ccd67981bbeeab908422e3e9"
+    },
+    "navigation": {
+      "svg": "705c203f981b32e192694176c5cd8f9fd2ed057535b3a922385c3dc423b996d9",
+      "png": "9df53ae5242cbac02cbc8cffd9a899063cba67699ca7faa2425cf06b38fdb534"
+    },
+    "z-movement": {
+      "svg": "eaf65387fcc6e77815169cac331592aea15e6b22e453999196e06a35bd77c810",
+      "png": "f886f7a1a56b497aa7257039e594aacd9e45c707b4b2c5d76f659f2a7091b909"
+    },
+    "scene-navigation": {
+      "svg": "8e12ea60d11300c9976d94b5d913eaa839e12dd5ae3e93e2e94414e425b6d7e9",
+      "png": "d3dad48f93f206646414a5983204afa26146a846124a38c10cba31f531e0ccbe"
+    },
+    "glass-display": {
+      "svg": "040be3776eb7ad428d2facbe304c84bee01c1c4ae69a3e82dd30eb44ee805699",
+      "png": "b2a1bc782dc7ea109d898933a7b49d798b6616b50f3fb2c717a620fe2d9a639b"
+    },
+    "precision": {
+      "svg": "f1b4d46d1285572471d17700ccfeb97499c56692e7df1a14f061cbb41cc69e50",
+      "png": "a18beea9479dd44c05adca7cd747e66f6f9e2223c5a43af8126a6e27673c1b2d"
+    },
+    "optical-train": {
+      "svg": "3a2fe505b19af85030b92e520da9bff59ffa17ff505bfa1d6e5e80eecbf11833",
+      "png": "1b46f9b3906b4f1531602735ef185b4ba8c2c7d451c0b3bb726dc4603b0c6f25"
+    },
+    "zoom-configurations": {
+      "svg": "0e31c52f0ff6172e6a8be3b4d4d8f03af34deb855699f2cd383e396ba57f123c",
+      "png": "de007061d473c16658e8d5ce61178430b3a9083c326ec97f7be4a5aedaa67a7a"
+    },
+    "focus-planes": {
+      "svg": "06d7a8d4c354f9e00cca2ffe90e6e13ee59a74145b762ab20fcba1bb1b405741",
+      "png": "b53b22686d9fd65ee5555531f7bf1050206e16dd7544f77464486efc6c868368"
+    },
+    "preview-modes": {
+      "svg": "072e6e87678267801861725df8317632bacbada526516b2526be42b8b6b8dfbb",
+      "png": "8e1f550ef5360e7ab2b934d86bb4baf84613e8b971e7af46dcb64c03b4ecd2b8"
+    },
+    "flare-paths": {
+      "svg": "0216914de561ccbea7bd233e6e944527da7721a731032fd74a89b65145a209e8",
+      "png": "c5ab750b328d5e1b8dc47ca209f69f59f085d9f50fd5157ee162529e0bca1dcf"
+    },
+    "jitter-workflow": {
+      "svg": "151ce3f3c9a50c3e61d32171237fd50d6874d03109ba182bbb0cd7237342296a",
+      "png": "7f8da244874bba27cfe0e4842524c907f56a5f1182a916b714a0c86df4ff990c"
+    },
+    "jitter-conditions": {
+      "svg": "b2dabacceb5568854a65be14e55df05344a097f1a4d2aeeccdecd3656e25e558",
+      "png": "9a3344ab9df23ab00b805ce9fc5d83729f9b2742257508206fb0919de180506c"
+    },
+    "jitter-validation": {
+      "svg": "901ff7a1124b0e8bfbb62dcb072352194a63650e31cc231e6636b948c2433e8b",
+      "png": "b29bf5d81b2b30b38b9cfe38ab9e49debade152d0b85af05156925630bd1952f"
+    },
+    "linear-exports": {
+      "svg": "2d02b0678bf9b509ed39dbf035eeb7711158a79b8c5b99b09982a98f51e091c2",
+      "png": "ef40ab44b4ec52dc346130574f5f188d94944c9fed7bf92125a5f963841ffff7"
+    },
+    "analysis-results": {
+      "svg": "16f3c8f45fdd7a98ffdbb2fb4636a2f4158ba61b26257f948505dfccc253369a",
+      "png": "4172ed81d2b73fdc6147fd13547befa052cd53bf21e5a327e21e0a20c570df57"
+    },
+    "blender-pause": {
+      "svg": "c491cd9204b76410e3a731cc1d7f7f15aefaa53cb97da4d1f90e98b3dbc7bed3",
+      "png": "c603b8d67b050734a1682d625904269a6fa02118c1f8fd43bd4f53f8cc5ccfb1"
+    },
+    "startup-recovery": {
+      "svg": "9e7f1c5a025bc09e951e5f83825580156937e4fab0fc758547ea0c4ca21dc9ac",
+      "png": "4a4ddb3cefc85c70193ab78e3d9cadff5c05d76b9d718c76c86b8e1cac387976"
+    },
+    "wave-optics": {
+      "svg": "d206f6f70852c7fc9fce14a525bee3af7e1f7c8d62f20293af126e70778e44af",
+      "png": "ceba8af63c2dc6c6d085cdd6636bca7a04b14f3f0e10b432fa34cee9056d9fbc"
+    }
+  }
+}

@@ -1,0 +1,334 @@
+--- a/native/image_sampling.h
++++ b/native/image_sampling.h
+@@ -1,6 +1,32 @@
+ #pragma once
+ #include <cfloat>
+ HD inline unsigned sample_hash(unsigned x){x^=x>>16;x*=0x7feb352d;x^=x>>15;x*=0x846ca68b;x^=x>>16;return x;}
++struct SamplingSpec {int pattern=0,bands=1;unsigned seed=0,prefix=32;};
++HD inline unsigned sample_reverse(unsigned v){
++ #ifdef __CUDA_ARCH__
++ return __brev(v);
++ #else
++ v=(v>>16)|(v<<16);v=((v>>8)&0x00ff00ffu)|((v&0x00ff00ffu)<<8);v=((v>>4)&0x0f0f0f0fu)|((v&0x0f0f0f0fu)<<4);
++ v=((v>>2)&0x33333333u)|((v&0x33333333u)<<2);return ((v>>1)&0x55555555u)|((v&0x55555555u)<<1);
++ #endif
++}
++HD inline unsigned sample_owen(unsigned v,unsigned seed){
++ // PBRT FastOwenScrambler: hash-based Owen scrambling, not the full nested loop.
++ v=sample_reverse(v);v^=v*0x3d20adeau;v+=seed;v*=(seed>>16)|1u;v^=v*0x05526c56u;v^=v*0x53a22864u;return sample_reverse(v);
++}
++HD inline void sample_coordinates(unsigned pixel,unsigned sample,SamplingSpec spec,double&u,double&v){
++ unsigned ordinal=sample/(unsigned)spec.bands,band=sample%(unsigned)spec.bands;
++ int pattern=spec.pattern;if(pattern==3&&ordinal<spec.prefix)pattern=0;
++ if(pattern<2){
++  unsigned h=sample_hash(pixel^spec.seed),index=pattern==1?ordinal+band:sample;
++  u=fmod(((h&65535)+.5)/65536.+index*.7548776662466927,1.);v=fmod(((h>>16)+.5)/65536.+index*.5698402909980532,1.);return;
++ }
++ unsigned n=pattern==3?ordinal-spec.prefix:ordinal,g=n^(n>>1),a=0,b=0,da=0x80000000u,db=0x80000000u;
++ while(g){if(g&1u){a^=da;b^=db;}g>>=1;da>>=1;db^=db>>1;}
++ unsigned key=pixel^spec.seed^(band*0x9e3779b9u);
++ u=((double)sample_owen(a,sample_hash(key^0xa511e9b3u))+.5)/4294967296.;
++ v=((double)sample_owen(b,sample_hash(key^0x63d83595u))+.5)/4294967296.;
++}
+ struct ImageSample {V origin,direction;double weight;};
+ // A pixel's cone toward the pupil is the same for every sample, so a render may
+ // compute it once per pixel (PIXEL_CONE_VALUES doubles) and draw samples from it.
+@@ -22,11 +48,11 @@
+  const double*c=cones+index;
+  return {{c[0],c[pixels],plane},{c[2*pixels],c[3*pixels],c[4*pixels]},{c[5*pixels],c[6*pixels],c[7*pixels]},c[8*pixels]};
+ }
+-HD inline ImageSample cone_sample(const PixelCone&cone,int index,double sw,double sh,unsigned sample,const double*proposal,int bins,int radial,int fields=1){
++HD inline ImageSample cone_sample(const PixelCone&cone,int index,double sw,double sh,unsigned sample,const double*proposal,int bins,int radial,int fields=1,SamplingSpec spec={}){
+  V o=cone.o,axis=cone.axis,ex=cone.ex;double cmin=cone.cmin;
+  V ey={axis.y*ex.z-axis.z*ex.y,axis.z*ex.x-axis.x*ex.z,axis.x*ex.y-axis.y*ex.x};
+  // Per-pixel Cranley-Patterson scramble of the two-dimensional R2 sequence.
+- unsigned h=sample_hash((unsigned)index);double u=fmod(((h&65535)+.5)/65536.+sample*.7548776662466927,1.),v=fmod(((h>>16)+.5)/65536.+sample*.5698402909980532,1.),density=1.;
++ double u,v,density=1.;sample_coordinates((unsigned)index,sample,spec,u,v);
+  if(bins>0){if(fields==117){int fx=max(0,min(12,(int)floor((.5-o.x/sw)*12+.5))),fy=max(0,min(8,(int)floor((o.y/sh+.5)*8+.5)));proposal+=(fy*13+fx)*(size_t)bins*2;}int lo=0,hi=bins;while(lo<hi){int mid=(lo+hi)/2;if(u<proposal[mid])hi=mid;else lo=mid+1;}int bin=lo<bins?lo:bins-1,angular=bins/radial;
+   double mass=proposal[bins+bin],low=bin?proposal[bin-1]:0.;u=(bin/angular+(u-low)/mass)/radial;v=(bin%angular+v)/angular;density=mass*bins;
+  }
+@@ -40,6 +66,6 @@
+  V d=axis*cosine+(ex*cp+ey*sp)*sine;double omega=6.2831853071795864769*(1-cmin);
+  return {o,d,fmax(0.,-d.z)*omega/density};
+ }
+-HD inline ImageSample image_sample(int index,int width,int height,double sw,double sh,double plane,V center,double radius,unsigned sample,const double*proposal,int bins,int radial,int fields=1){
+- return cone_sample(pixel_cone(index,width,height,sw,sh,plane,center,radius),index,sw,sh,sample,proposal,bins,radial,fields);
++HD inline ImageSample image_sample(int index,int width,int height,double sw,double sh,double plane,V center,double radius,unsigned sample,const double*proposal,int bins,int radial,int fields=1,SamplingSpec spec={}){
++ return cone_sample(pixel_cone(index,width,height,sw,sh,plane,center,radius),index,sw,sh,sample,proposal,bins,radial,fields,spec);
+ }
+--- a/native/gpu.cu
++++ b/native/gpu.cu
+@@ -18,7 +18,7 @@
+ #include "owned_handles.h"
+ #include "flare_dag.h"
+ #include "pupil_calibration.h"
+-int scene_render_device(void*,cudaStream_t,const double*,int,const double*,int,const double*,int,int,int,double,float*,int,int,double,double,double,const double*,unsigned,int,int);
++int scene_render_device(void*,cudaStream_t,const double*,int,const double*,int,const double*,int,int,int,double,float*,int,int,double,double,double,const double*,unsigned,int,int,int,int,unsigned,unsigned);
+ int scene_flare_device(void*,cudaStream_t,const double*,int,const double*,int,V,double,const int*,int,const double*,int,
+                        const double*,int,int,double,double*,double*,int);
+ __global__ void flare_batch_kernel(const double*s,int count,const double*origins,int rays,V direction,double plane,
+@@ -60,12 +60,12 @@
+  raytrace_path(s,count,{o[3*i],o[3*i+1],o[3*i+2]},unit({d[3*i],d[3*i+1],d[3*i+2]}),image,path,order,false,r+9*i,nullptr,nullptr,true,barrel,barrel_count);
+ }
+ HD inline unsigned hash32(unsigned x){x^=x>>16;x*=0x7feb352d;x^=x>>15;x*=0x846ca68b;x^=x>>16;return x;}
+-__global__ void render_kernel(const double*s,int count,float*out,int width,int height,double sensorz,double sw,double sh,double distance,int scene,unsigned sample,const float*chart=nullptr,int cw=0,int ch=0,double chartwidth=1200,int stop=-1,const double*barrel=nullptr,int barrel_count=0,int begin=0,int end=-1,const double*direct=nullptr,const double*angular=nullptr,bool generated=false,const double*proposal=nullptr,int bins=0,int radial=1,double bound=0,LightGrid grid={},int fields=1,const double*models=nullptr,int layers=0,int flags=0,double wavelength=0,double*events=nullptr,int capacity=0,const double*cones=nullptr){
++__global__ void render_kernel(const double*s,int count,float*out,int width,int height,double sensorz,double sw,double sh,double distance,int scene,unsigned sample,const float*chart=nullptr,int cw=0,int ch=0,double chartwidth=1200,int stop=-1,const double*barrel=nullptr,int barrel_count=0,int begin=0,int end=-1,const double*direct=nullptr,const double*angular=nullptr,bool generated=false,const double*proposal=nullptr,int bins=0,int radial=1,double bound=0,LightGrid grid={},int fields=1,const double*models=nullptr,int layers=0,int flags=0,double wavelength=0,double*events=nullptr,int capacity=0,const double*cones=nullptr,SamplingSpec sampling={}){
+  int idx=begin+blockIdx.x*blockDim.x+threadIdx.x;if(idx>=(end<0?width*height:end))return;int x=idx%width,y=idx/width;
+  V o={(.5-(x+.5)/width)*sw,((y+.5)/height-.5)*sh,sensorz};double r[11];
+  ImageSample sampled;V direction;int status=0;
+  if(generated){
+-  sampled=cones?cone_sample(load_cone(cones,(size_t)width*height,idx,sensorz),idx,sw,sh,sample,proposal,bins,radial,fields):image_sample(idx,width,height,sw,sh,sensorz,vertex(s+(count-1)*SURFACE_STRIDE),bound,sample,proposal,bins,radial,fields);
++  sampled=cones?cone_sample(load_cone(cones,(size_t)width*height,idx,sensorz),idx,sw,sh,sample,proposal,bins,radial,fields,sampling):image_sample(idx,width,height,sw,sh,sensorz,vertex(s+(count-1)*SURFACE_STRIDE),bound,sample,proposal,bins,radial,fields,sampling);
+   direction=sampled.direction;o=sampled.origin;
+  }
+  else if(direct)direction={direct[3*(idx-begin)],direct[3*(idx-begin)+1],direct[3*(idx-begin)+2]};
+@@ -103,6 +103,7 @@
+ 
+ // Per-owner reusable buffers. The Python owner serializes operations and close.
+ struct GPUContext {
++ SamplingSpec sampling;
+  cudaStream_t stream=nullptr;
+  GPUContext(bool interactive){int low=0,high=0;cudaDeviceGetStreamPriorityRange(&low,&high);if(cudaStreamCreateWithPriority(&stream,cudaStreamNonBlocking,interactive?high:low)!=cudaSuccess)stream=nullptr;}
+ 
+@@ -286,6 +287,10 @@
+  }
+ };
+ static OwnedHandles<GPUContext>gpu_sessions;
++extern "C" __declspec(dllexport) int gpu_context_sampling(void*ptr,int pattern,int bands,unsigned seed,unsigned prefix){
++ auto c=gpu_sessions.get(ptr);if(!c||pattern<0||pattern>3||bands<1||bands>4096||prefix>1048576)return (int)cudaErrorInvalidValue;
++ c->sampling={pattern,bands,seed,prefix};return 0;
++}
+ extern "C" __declspec(dllexport) void* gpu_context_create(int interactive){try{if(cudaFree(0)!=cudaSuccess)return nullptr;auto c=std::make_shared<GPUContext>(interactive!=0);if(!c->stream)return nullptr;return gpu_sessions.add(std::move(c));}catch(...){return nullptr;}}
+ extern "C" __declspec(dllexport) void gpu_context_destroy(void*ptr){gpu_sessions.close(ptr);}
+ extern "C" __declspec(dllexport) void gpu_context_stats(void*ptr,unsigned long long*out){auto c=gpu_sessions.get(ptr);if(out){out[0]=c?c->allocations:0;out[1]=c?c->uploads:0;}}
+@@ -386,7 +391,7 @@
+   }
+   if(c->cone_key==key)cones=c->cones;
+  }
+- render_kernel<<<(end-begin+127)/128,128,0,c->stream>>>(c->s,count,c->f,width,height,sensorz,sw,sh,distance,scene,sample,scene==0?c->chart:nullptr,c->cw,c->ch,chartwidth,-1,c->barrel,c->barrel_count,begin,end,nullptr,nullptr,true,c->proposal,bins,radial,bound,c->grid,fields,c->models,c->model_layers,c->model_flags,c->wavelength,c->events,capacity,cones);
++ render_kernel<<<(end-begin+127)/128,128,0,c->stream>>>(c->s,count,c->f,width,height,sensorz,sw,sh,distance,scene,sample,scene==0?c->chart:nullptr,c->cw,c->ch,chartwidth,-1,c->barrel,c->barrel_count,begin,end,nullptr,nullptr,true,c->proposal,bins,radial,bound,c->grid,fields,c->models,c->model_layers,c->model_flags,c->wavelength,c->events,capacity,cones,c->sampling);
+  REQUIRE(cudaGetLastError());
+  // Resident samples (no out) accumulate next on the same stream and synchronize there.
+  if(out){REQUIRE(c->download(out+begin*3,c->f+begin*3,(size_t)(end-begin)*3*sizeof(float)));REQUIRE(cudaStreamSynchronize(c->stream));}return 0;
+@@ -424,16 +429,16 @@
+  if(!ptr||!scene||count<1||width<1||height<1||(long long)width*height>INT_MAX/3||begin<0||end<=begin||end>width*height||bins<0||bins>65536||(fields!=1&&fields!=117)||radial<1||(bins&&bins%radial))return (int)cudaErrorInvalidValue;
+  auto lease=gpu_sessions.get(ptr);GPUContext*c=lease.get();if(!c)return (int)cudaErrorInvalidResourceHandle;cudaError_t e;REQUIRE(c->surfaces(s,count));REQUIRE(c->reserve(c->f,c->fc,(size_t)width*height*3));
+  if(bins){REQUIRE(c->reserve(c->proposal,c->proposal_capacity,(size_t)bins*2*fields));if(c->proposal_data.size()!=(size_t)bins*2*fields||std::memcmp(c->proposal_data.data(),proposal,(size_t)bins*2*fields*sizeof(double))){REQUIRE(cudaMemcpyAsync(c->proposal,proposal,(size_t)bins*2*fields*sizeof(double),cudaMemcpyHostToDevice,c->stream));c->proposal_data.assign(proposal,proposal+(size_t)bins*2*fields);}}
+- int code=scene_render_device(scene,c->stream,c->s,count,c->barrel,c->barrel_count,c->proposal,bins,radial,fields,bound,c->f,width,height,sensorz,sw,sh,settings,sample,begin,end);if(code){cudaStreamSynchronize(c->stream);return code;}
++ int code=scene_render_device(scene,c->stream,c->s,count,c->barrel,c->barrel_count,c->proposal,bins,radial,fields,bound,c->f,width,height,sensorz,sw,sh,settings,sample,begin,end,c->sampling.pattern,c->sampling.bands,c->sampling.seed,c->sampling.prefix);if(code){cudaStreamSynchronize(c->stream);return code;}
+  REQUIRE(c->download(out+begin*3,c->f+begin*3,(size_t)(end-begin)*3*sizeof(float)));REQUIRE(cudaStreamSynchronize(c->stream));return 0;
+ }
+-__global__ void sample_debug_kernel(double*out,int n,int width,int height,double sw,double sh,double plane,V center,double radius,unsigned sample,const double*proposal,int bins,int radial){
+- int i=blockIdx.x*blockDim.x+threadIdx.x;if(i>=n)return;ImageSample v=image_sample(i,width,height,sw,sh,plane,center,radius,sample,proposal,bins,radial);double*r=out+7*i;r[0]=v.origin.x;r[1]=v.origin.y;r[2]=v.origin.z;r[3]=v.direction.x;r[4]=v.direction.y;r[5]=v.direction.z;r[6]=v.weight;
++__global__ void sample_debug_kernel(double*out,int n,int width,int height,double sw,double sh,double plane,V center,double radius,unsigned sample,const double*proposal,int bins,int radial,SamplingSpec sampling){
++ int i=blockIdx.x*blockDim.x+threadIdx.x;if(i>=n)return;ImageSample v=image_sample(i,width,height,sw,sh,plane,center,radius,sample,proposal,bins,radial,1,sampling);double*r=out+7*i;r[0]=v.origin.x;r[1]=v.origin.y;r[2]=v.origin.z;r[3]=v.direction.x;r[4]=v.direction.y;r[5]=v.direction.z;r[6]=v.weight;
+ }
+ extern "C" __declspec(dllexport) int image_samples_context_gpu(void*ptr,const double*proposal,int bins,int radial,double radius,const double*center,int width,int height,double sw,double sh,double plane,unsigned sample,double*out){
+  if(!ptr||width<1||height<1||(long long)width*height>INT_MAX/7||bins<0||radial<1||(bins&&bins%radial))return (int)cudaErrorInvalidValue;auto lease=gpu_sessions.get(ptr);GPUContext*c=lease.get();if(!c)return (int)cudaErrorInvalidResourceHandle;cudaError_t e;int n=width*height;
+  REQUIRE(c->reserve(c->r,c->rc,(size_t)n*7));if(bins){REQUIRE(c->reserve(c->proposal,c->proposal_capacity,(size_t)bins*2));REQUIRE(cudaMemcpyAsync(c->proposal,proposal,(size_t)bins*2*sizeof(double),cudaMemcpyHostToDevice,c->stream));c->proposal_data.assign(proposal,proposal+bins*2);}
+- sample_debug_kernel<<<(n+127)/128,128,0,c->stream>>>(c->r,n,width,height,sw,sh,plane,{center[0],center[1],center[2]},radius,sample,c->proposal,bins,radial);
++ sample_debug_kernel<<<(n+127)/128,128,0,c->stream>>>(c->r,n,width,height,sw,sh,plane,{center[0],center[1],center[2]},radius,sample,c->proposal,bins,radial,c->sampling);
+  REQUIRE(cudaGetLastError());REQUIRE(c->download(out,c->r,(size_t)n*7*sizeof(double)));REQUIRE(cudaStreamSynchronize(c->stream));return 0;
+ }
+ __global__ void trace_diagnostic_kernel(const double*s,int count,const double*o,const double*d,double image,bool reverse,const double*barrel,int bcount,double*out,int n){
+--- a/native/scene.cu
++++ b/native/scene.cu
+@@ -94,10 +94,10 @@
+  }catch(const std::exception&e){error=e.what();return 1;}
+ }
+ // Internal device interop: Python receives neither device addresses nor streams.
+-int scene_render_device(void*ptr,cudaStream_t stream,const double*surfaces,int count,const double*barrel,int bcount,const double*proposal,int bins,int radial,int fields,double bound,float*image,int width,int height,double sensorz,double sw,double sh,const double*settings,unsigned sample,int begin,int end){
++int scene_render_device(void*ptr,cudaStream_t stream,const double*surfaces,int count,const double*barrel,int bcount,const double*proposal,int bins,int radial,int fields,double bound,float*image,int width,int height,double sensorz,double sw,double sh,const double*settings,unsigned sample,int begin,int end,int pattern,int bands,unsigned seed,unsigned prefix){
+  auto owned=scenes.get(ptr);Scene*s=owned.get();if(!s||!s->colors||!s->texture_ids||!s->optical_vertices){error="Scene materials unavailable";return 1;}
+  try{CUcontext current;cuCtxGetCurrent(&current);if(current!=s->owner)throw std::runtime_error("Scene belongs to a different CUDA context");s->reserve(end-begin);
+-  Params params={};params.handle=s->handle;params.render=1;params.surfaces=surfaces;params.surface_count=count;params.barrel=barrel;params.barrel_count=bcount;params.proposal=proposal;params.bins=bins;params.radial=radial;params.proposal_fields=fields;params.bound=bound;params.image=image;params.width=width;params.height=height;params.sensorz=sensorz;params.sw=sw;params.sh=sh;params.sample=sample;params.begin=begin;
++  Params params={};params.handle=s->handle;params.render=1;params.surfaces=surfaces;params.surface_count=count;params.barrel=barrel;params.barrel_count=bcount;params.proposal=proposal;params.bins=bins;params.radial=radial;params.proposal_fields=fields;params.bound=bound;params.image=image;params.width=width;params.height=height;params.sensorz=sensorz;params.sw=sw;params.sh=sh;params.sample=sample;params.begin=begin;params.sampling_pattern=pattern;params.sampling_bands=bands;params.sampling_seed=seed;params.sampling_prefix=prefix;
+   params.vertices=(double*)s->optical_vertices;params.colors=(double*)s->colors;params.uv=(double*)s->uv;params.texture_ids=(int*)s->texture_ids;params.texture_meta=(int*)s->texture_meta;params.textures=(float*)s->textures;for(int j=0;j<10;j++)params.settings[j]=settings[j];
+   s->host_params=params;ck(cudaMemcpyAsync(s->params,&s->host_params,sizeof(params),cudaMemcpyHostToDevice,stream));ok(optixLaunch(s->pipeline,stream,(CUdeviceptr)s->params,sizeof(params),&s->sbt,end-begin,1,1));ck(cudaStreamSynchronize(stream));return 0;
+  }catch(const std::exception&e){error=e.what();return 1;}
+--- a/native/query.cu
++++ b/native/query.cu
+@@ -7,15 +7,15 @@
+ using Params=SceneParams;
+ extern "C" { __constant__ Params params; }
+ extern "C" __global__ void __raygen__query(){
+- if(params.render==2||params.render==3){int index=optixGetLaunchIndex().x;int ray=index%params.flare_rays;
++ if(params.render==2||params.render==3){int index=optixGetLaunchIndex().x;int ray=index%params.flare_rays;
+    flare_transport(params.surfaces,params.surface_count,{params.origins[3*ray],params.origins[3*ray+1],params.origins[3*ray+2]},
+      {params.flare_direction[0],params.flare_direction[1],params.flare_direction[2]},params.flare_plane,
+-     params.flare_paths+9*(params.render==3?index:index/params.flare_rays),params.barrel,params.barrel_count,params.physical_models,
++     params.flare_paths+9*(params.render==3?index:index/params.flare_rays),params.barrel,params.barrel_count,params.physical_models,
+      params.physical_layers,params.physical_flags,params.physical_wavelength,params.flare_results+11*index,
+-     params.physical_flags&&params.flare_event_capacity?params.flare_events+(size_t)index*params.flare_event_capacity*14:nullptr,params.flare_event_capacity);return;}
++     params.physical_flags&&params.flare_event_capacity?params.flare_events+(size_t)index*params.flare_event_capacity*14:nullptr,params.flare_event_capacity);return;}
+  if(params.render){
+   unsigned idx=params.begin+optixGetLaunchIndex().x;const double*s=params.surfaces;
+-  ImageSample sample=image_sample(idx,params.width,params.height,params.sw,params.sh,params.sensorz,vertex(s+(params.surface_count-1)*SURFACE_STRIDE),params.bound,params.sample,params.proposal,params.bins,params.radial,params.proposal_fields);
++  ImageSample sample=image_sample(idx,params.width,params.height,params.sw,params.sh,params.sensorz,vertex(s+(params.surface_count-1)*SURFACE_STRIDE),params.bound,params.sample,params.proposal,params.bins,params.radial,params.proposal_fields,{params.sampling_pattern,params.sampling_bands,params.sampling_seed,params.sampling_prefix});
+   double ray[9],diagnostic[2];raytrace_path(s,params.surface_count,sample.origin,unit(sample.direction),NAN,nullptr,0,true,ray,nullptr,diagnostic,true,params.barrel,params.barrel_count);
+   float*out=params.image+3*idx;if(!ray[8]){out[0]=out[1]=out[2]=-(float)diagnostic[0];return;}
+   const double*settings=params.settings;double ca=cos(settings[4]),sa=sin(settings[4]),scale=settings[3];
+--- a/native/scene_params.h
++++ b/native/scene_params.h
+@@ -14,4 +14,5 @@
+  const int*flare_paths;int flare_path_count,flare_rays;double flare_direction[3],flare_plane;
+  const double*physical_models;int physical_layers,physical_flags;double physical_wavelength;
+  double*flare_results,*flare_events;int flare_event_capacity;
++ int sampling_pattern,sampling_bands;unsigned sampling_seed,sampling_prefix;
+ };
+--- a/studio/render.py
++++ b/studio/render.py
+@@ -55,6 +55,9 @@
+         self.lib.gpu_context_telemetry.argtypes=[ptr,ptr];self.lib.gpu_context_telemetry.restype=i
+         self.lib.gpu_context_raster_mode.argtypes=[ptr,i];self.lib.gpu_context_raster_mode.restype=i
+         self.lib.gpu_context_transport_mode.argtypes=[ptr,i];self.lib.gpu_context_transport_mode.restype=i
++        self.sampling_supported=hasattr(self.lib.library,'gpu_context_sampling')
++        if self.sampling_supported:
++            self.lib.gpu_context_sampling.argtypes=[ptr,i,i,ctypes.c_uint,ctypes.c_uint];self.lib.gpu_context_sampling.restype=i
+         self.lib.gpu_context_transport_stats.argtypes=[ptr,ptr];self.lib.gpu_context_transport_stats.restype=i
+         self.lib.gpu_context_tile_stats.argtypes=[ptr,ptr];self.lib.gpu_context_tile_stats.restype=i
+         self.lib.gpu_context_grid.argtypes=[ptr,ptr];self.lib.gpu_context_grid.restype=i
+@@ -506,6 +509,7 @@
+         if not np.isfinite(settings).all() or settings[3]<=0:raise ValueError('Invalid scene pose/light settings')
+         with self.lock,scene.lock:
+             if not self.handle or scene.closed or not scene.handle:raise RuntimeError('Render session or scene is closed')
++            self._sampling(p)
+             self.set_barrel(p)
+             # Like the lens-only path, tiles resume from the size the last sample
+             # reached; the scene's ray buffers allow up to 838,860 rays per call.
+@@ -543,6 +547,15 @@
+         o,d=ray_arrays(origins,directions);pair=ghost_indices(p,ghost);plane=image_coordinate(p,image);s=packed(p,wavelength)
+         if weighting_enabled(p):return self.trace_weighted(p,s,o,d,plane,wavelength,reverse,[pair[1],pair[0]] if pair!=(-1,-1) else [])[0][:,:9]
+         return self._trace(s,o,d,plane,pair,reverse,np.empty(0,dtype=np.int32),p)
++    def _sampling(self,p):
++        from .reference_sampling import PATTERNS,parameters
++        pattern,bands,seed,prefix=parameters(p)
++        if not self.sampling_supported:
++            if pattern!='r2' or seed:raise DeviceError('This Reference sequence requires rebuilt CUDA and OptiX engines')
++            return
++        code=self.lib.gpu_context_sampling(self.handle,PATTERNS[pattern],bands,seed,prefix)
++        if code:raise DeviceError(f'CUDA sampling configuration failed: {code}')
++
+     def _band_state(self,prepared,warnings,wavelength,cancel=None,*,surfaces=None):
+         """Everything a resident Reference sample needs that depends only on
+         the project and band, prepared once per batch and band."""
+@@ -574,6 +587,7 @@
+         scene={'Focus chart':0,'Depth study':1,'Bokeh lights':2,'Flare bench':2}.get(p.preview['scene'],0)
+         with self.lock:
+             if not self.handle:raise DeviceError('CUDA context is closed')
++            self._sampling(p)
+             self.set_barrel(p)
+             if state:model_data,metas,layer_count,flags=state['physics']
+             else:
+--- a/studio/pupil_sampling.py
++++ b/studio/pupil_sampling.py
+@@ -101,11 +101,9 @@
+     return _domain(s.tobytes(),len(s))
+ 
+ 
+-def random_coordinates(count,sample=0,offset=0):
+-    # Identical CPU/CUDA samples. Nonzero half-cell offset avoids endpoint poles.
+-    h=np.arange(offset,offset+count,dtype=np.uint32)
+-    h^=h>>16;h*=np.uint32(0x7feb352d);h^=h>>15;h*=np.uint32(0x846ca68b);h^=h>>16
+-    return np.mod(((h&65535).astype(float)+.5)/65536.+sample*.7548776662466927,1.),np.mod(((h>>16).astype(float)+.5)/65536.+sample*.5698402909980532,1.)
++def random_coordinates(count,sample=0,offset=0,**sequence):
++    from .reference_sampling import coordinates
++    return coordinates(count,sample,offset,**sequence)
+ 
+ 
+ def sensor_origins(p,width,height):
+@@ -426,7 +424,9 @@
+ 
+ def sample_rays(p,s,origins,sample=0,offset=0):
+     with _lock:importance,adaptive=importance_for(p,s)
+-    u,v=random_coordinates(len(origins),sample,offset)
++    from .reference_sampling import parameters
++    pattern,bands,seed,prefix=parameters(p)
++    u,v=random_coordinates(len(origins),sample,offset,pattern=pattern,bands=bands,seed=seed,prefix=prefix)
+     directions,pdf=domain(s).sample(origins,u,v,importance)
+     factor=(s[-1,11]/s[0,10])**2*np.maximum(0,-directions[:,2])/pdf
+     return directions,np.ascontiguousarray(factor),{**adaptive,'sampler':'direct_solid_angle','uniform_fraction':UNIFORM_FRACTION,'importance_cached':importance is not None,'field_conditioned':bool(importance is not None and importance.probabilities.ndim==2),'importance_probabilities':importance.probabilities.tolist() if importance is not None and importance.probabilities.ndim==1 else None,'importance_radial_bins':importance.radial_bins if importance else 1,
+--- /dev/null
++++ b/studio/reference_sampling.py
+@@ -0,0 +1,81 @@
++"""Versioned image-coordinate sequences; optical proposals and PDFs are separate."""
++import numpy as np
++
++PATTERNS = {'r2': 0, 'r2_per_band': 1, 'sobol': 2, 'sobol_guarded': 3}
++DEFAULT_PATTERN = 'r2'
++DEFAULT_PREFIX = 32
++
++
++def parameters(project):
++    pattern = project.preview.get('sample_sequence', DEFAULT_PATTERN)
++    seed = project.preview.get('sample_seed', 0)
++    prefix = project.preview.get('sample_prefix', DEFAULT_PREFIX)
++    if pattern not in PATTERNS:
++        raise ValueError('Unknown Reference sample sequence')
++    if not isinstance(seed, int) or isinstance(seed, bool) or not 0 <= seed < 2**32:
++        raise ValueError('Reference sample seed must be an unsigned 32-bit integer')
++    if not isinstance(prefix, int) or isinstance(prefix, bool) or not 0 <= prefix <= 1048576:
++        raise ValueError('Reference sample prefix must be a nonnegative bounded integer')
++    return pattern, len(project.wavelengths), seed, prefix
++
++
++def hash32(value):
++    value = np.asarray(value, dtype=np.uint32).copy()
++    value ^= value >> 16; value *= np.uint32(0x7feb352d)
++    value ^= value >> 15; value *= np.uint32(0x846ca68b)
++    value ^= value >> 16
++    return value
++
++
++def reverse_bits(value):
++    value = np.asarray(value, dtype=np.uint32)
++    value = (value >> 16) | (value << 16)
++    for shift, mask in ((8, 0x00ff00ff), (4, 0x0f0f0f0f), (2, 0x33333333), (1, 0x55555555)):
++        value = ((value >> shift) & mask) | ((value & mask) << shift)
++    return value
++
++
++def sobol_words(index):
++    """First two Sobol dimensions, using Gray-code direction-number recurrence."""
++    gray = int(index) ^ (int(index) >> 1)
++    first = second = 0
++    a = b = 1 << 31
++    while gray:
++        if gray & 1:
++            first ^= a; second ^= b
++        gray >>= 1; a >>= 1; b ^= b >> 1
++    return first, second
++
++
++def fast_owen(value, seed):
++    # PBRT's FastOwenScrambler (Laine-Karras/Burley hash-based scrambling).
++    # https://pbr-book.org/4ed/Sampling_and_Reconstruction/Sobol_Samplers
++    value = reverse_bits(np.full(np.shape(seed), value, dtype=np.uint32))
++    value ^= value*np.uint32(0x3d20adea)
++    value += seed; value *= (seed >> 16) | np.uint32(1)
++    value ^= value*np.uint32(0x05526c56); value ^= value*np.uint32(0x53a22864)
++    return reverse_bits(value)
++
++
++def coordinates(count, sample=0, offset=0, *, pattern='r2', bands=1, seed=0, prefix=32):
++    if pattern not in PATTERNS or not 1 <= bands <= 4096:
++        raise ValueError('Invalid Reference sample sequence or band count')
++    if not 0 <= sample < 2**32 or not 0 <= seed < 2**32 or prefix < 0:
++        raise ValueError('Invalid Reference sample index, seed or prefix')
++    pixel = np.arange(offset, offset+count, dtype=np.uint32)
++    hashed = hash32(pixel ^ np.uint32(seed))
++    ordinal, band = divmod(int(sample), int(bands))
++    if pattern == 'sobol_guarded' and ordinal < prefix:
++        pattern = 'r2'
++    if pattern in ('r2', 'r2_per_band'):
++        index = sample if pattern == 'r2' else ordinal+band
++        return (np.mod(((hashed & 65535).astype(float)+.5)/65536.+index*.7548776662466927, 1.),
++                np.mod(((hashed >> 16).astype(float)+.5)/65536.+index*.5698402909980532, 1.))
++    a, b = sobol_words(ordinal-prefix if pattern == 'sobol_guarded' else ordinal)
++    # Independent 2D scrambles per pixel and spectral band. Half-cell centering
++    # excludes both endpoints while preserving all 32 digital strata.
++    band_key = np.uint32((band*0x9e3779b9) & 0xffffffff)
++    first = hash32(pixel ^ np.uint32(seed) ^ band_key ^ np.uint32(0xa511e9b3))
++    second = hash32(pixel ^ np.uint32(seed) ^ band_key ^ np.uint32(0x63d83595))
++    return ((fast_owen(a, first).astype(float)+.5)/2**32,
++            (fast_owen(b, second).astype(float)+.5)/2**32)

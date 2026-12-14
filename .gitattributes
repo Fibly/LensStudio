@@ -1,0 +1,3 @@
+# Keep generated renderer output available while collapsing it in GitHub diffs.
+native/optical_layout.generated.h linguist-generated=true
+*.npz binary

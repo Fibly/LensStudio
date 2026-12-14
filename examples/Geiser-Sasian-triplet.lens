@@ -1,0 +1,352 @@
+{
+  "schema": 3,
+  "name": "Geiser Sasian triplet reference",
+  "surfaces": [
+    {
+      "radius": 23.713,
+      "thickness": 4.831,
+      "aperture": 10.009,
+      "material": "N-LAK9",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "aa967394441f4505aa0ceb16ed24c075",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "radius": 7331.288,
+      "thickness": 5.86,
+      "aperture": 8.9482,
+      "material": "Air",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "170bdb5fa75840639198a088548ff3f8",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "radius": -24.456,
+      "thickness": 0.975,
+      "aperture": 4.7919,
+      "material": "N-SF5",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "473a083ea2af404abeec43f411eea1db",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "radius": 21.896,
+      "thickness": 4.822,
+      "aperture": 4.7761,
+      "material": "Air",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "e86ebbbf17d240319296e29fe7b41d1d",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "radius": 86.759,
+      "thickness": 3.127,
+      "aperture": 8.0217,
+      "material": "N-LAK9",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "9f49fd96d7494ac58a48594581c21fea",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "radius": -20.4942,
+      "thickness": 41.2365,
+      "aperture": 8.3321,
+      "material": "Air",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "e08be458f3d2474680437ef1b0f92b13",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "materials": {
+    "Air": {
+      "name": "Air",
+      "formula": "constant",
+      "coefficients": [
+        1.0
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User",
+      "metadata": {},
+      "index_offset": 0.0,
+      "dispersion_offset": 0.0
+    },
+    "Glass": {
+      "name": "Glass",
+      "formula": "constant",
+      "coefficients": [
+        1.5
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User",
+      "metadata": {},
+      "index_offset": 0.0,
+      "dispersion_offset": 0.0
+    },
+    "N-LAK9": {
+      "name": "N-LAK9",
+      "formula": "sellmeier",
+      "coefficients": [
+        1.46231905,
+        0.00724270156,
+        0.344399589,
+        0.0243353131,
+        1.15508372,
+        85.4686868
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User",
+      "metadata": {},
+      "index_offset": 0.0,
+      "dispersion_offset": 0.0
+    },
+    "N-SF5": {
+      "name": "N-SF5",
+      "formula": "sellmeier",
+      "coefficients": [
+        1.52481889,
+        0.011254756,
+        0.187085527,
+        0.0588995392,
+        1.42729015,
+        129.141675
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User",
+      "metadata": {},
+      "index_offset": 0.0,
+      "dispersion_offset": 0.0
+    }
+  },
+  "sensor_distance": 41.2365,
+  "sensor_width": 36.0,
+  "sensor_height": 24.0,
+  "wavelengths": [
+    0.4861327,
+    0.5875618,
+    0.6562725
+  ],
+  "fields": [
+    0.0,
+    5.0,
+    10.0
+  ],
+  "configurations": [
+    {
+      "name": "Wide",
+      "position": 0.0,
+      "groups": {}
+    },
+    {
+      "name": "Tele",
+      "position": 1.0,
+      "groups": {}
+    }
+  ],
+  "zoom": 0.0,
+  "preview": {
+    "scene": "Focus chart",
+    "distance": 2000.0,
+    "light_x": 0.1,
+    "light_y": 0.05,
+    "exposure": 5.666666666666667,
+    "mode": "Fast preview"
+  },
+  "optimization": {
+    "focal_target": 50.0,
+    "variables": []
+  },
+  "snapshots": {},
+  "adapters": {},
+  "provenance": {
+    "source": "https://ray-optics.readthedocs.io/en/stable/examples/SasianTriplet/SasianTriplet.html",
+    "reference_environment": {
+      "rayoptics": "0.9.8",
+      "opticalglass": "1.1.1",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    },
+    "qualification": "See validation/reference; rounded published prescription, exact supplied coefficients"
+  },
+  "focusing": {
+    "enabled": false,
+    "groups": [],
+    "samples": []
+  },
+  "jitter": {
+    "iterations": 300,
+    "seed": 42,
+    "radius_fraction": 0.1,
+    "glass_thickness_fraction": 0.1,
+    "air_gap_fraction": 0.15,
+    "max_new_aspheres": 2,
+    "asphere_penalty": 0.05,
+    "max_asphere_departure_mm": 0.05,
+    "min_edge_thickness_mm": 0.5,
+    "min_air_gap_mm": 0.05,
+    "max_surface_slope": 1.0,
+    "sample_grid": 11
+  },
+  "assemblies": [],
+  "analysis": {
+    "conjugate": "infinity",
+    "fields": [
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "weight": 1.0
+      },
+      {
+        "x": 0.0,
+        "y": 14.14,
+        "weight": 1.0
+      },
+      {
+        "x": 0.0,
+        "y": 20.0,
+        "weight": 1.0
+      }
+    ],
+    "wavelength_weights": [
+      0.5,
+      1,
+      0.5
+    ],
+    "reference_wavelength": 0.5875618,
+    "backend": "auto",
+    "pupil_grid": 25,
+    "wave_pixels": 65
+  },
+  "stop_uid": "473a083ea2af404abeec43f411eea1db",
+  "tolerancing": {
+    "variables": [],
+    "compensators": [],
+    "trials": 100,
+    "seed": 42
+  }
+}

@@ -1,0 +1,53 @@
+name: Windows source build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    env:
+      LENSSTUDIO_BACKEND: cpu
+      LENSSTUDIO_GRAPHICS: cpu
+      QT_QPA_PLATFORM: offscreen
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+          architecture: x64
+      - name: Install pinned dependencies
+        run: |
+          python -m venv .venv
+          ./.venv/Scripts/python.exe -m pip install --disable-pip-version-check -r requirements.lock
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./.venv/Scripts/python.exe -m pip check
+      - name: Build native core and Qt shaders
+        run: ./build.ps1
+      - name: Exercise CPU analysis, the desktop and file exports
+        run: |
+          ./.venv/Scripts/python.exe launch.py --cpu --smoke --self-test validation/ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $result = Get-Content -Raw validation/ci/selftest.json | ConvertFrom-Json
+          if (!$result.passed -or !$result.forced_cpu -or $result.analysis_backend -ne 'CPU') {
+            throw 'CPU self-test failed'
+          }
+          ./.venv/Scripts/python.exe launch.py --cpu --smoke --smoke-output validation/ci/editor.png
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path validation/ci/editor.png)) { throw 'Missing editor capture' }
+      - name: Verify source packaging and the cache link regression
+        run: |
+          ./.venv/Scripts/python.exe -m pytest -q -rs tests/test_render_release22.py tests/test_help_message_coverage.py tests/test_bokeh_latency21.py::test_retention_skips_links_and_preserves_their_targets
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./.venv/Scripts/python.exe scripts/package_source.py dist/LensStudio-source.zip

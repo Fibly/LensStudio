@@ -1,0 +1,28 @@
+{
+  "decision": "retain original R2; candidate changes rejected from production",
+  "baseline": {
+    "native/image_sampling.h": "849b095337d0d199e8ac2759f2f974f83417df6b7d526ecc748e4dfd6a50f5e0",
+    "native/gpu.cu": "9543dde84ae2f8f6bb2b421437699794ba140a28e42f9381c22da36e056a0cc4",
+    "native/scene.cu": "7ef8386cbfe0044c647562f69223e49e15d6f47742c595ac10941be59a096896",
+    "native/query.cu": "43ef9b15ce48d5506df08ad56486fccb72522e30c06a7dfd03c4c51709b01977",
+    "native/scene_params.h": "a10cc8f9c6870c11fbcd44d4eb841807a5f2d91c09ee18913f22d1580e88656a",
+    "studio/render.py": "59b5e74344785c877c91ffbaa6f84992e9d32242dc2c15dfc5facba5ea6391b0",
+    "studio/pupil_sampling.py": "c55ff583e2f0f3d77fc0c2c7c964f3918643e1d9f442607b0d46c43a4846ace0",
+    "studio/lens_gpu.dll": "b0f169875d0421daea7fa2b6bab791357a7e86fa1b23535142891860ab28fda5",
+    "studio/lens_scene.dll": "1cecaeba359f01408922c6d4bc81a1131599812241349e65422230c9341ca97b",
+    "studio/query.ptx": "ac647e229e09b9f9971e6937a9f22e58beeeaaf49dd501d46164dba66d7d54de"
+  },
+  "candidate": {
+    "native/image_sampling.h": "0ba0500ab15466e4dc4a4f061ec47081cb5888074ac45fa1cc655aa4646dc168",
+    "native/gpu.cu": "1a94fad1211971d0dbaa4410374133b5e6bae75d65f18bc743f519c810681f25",
+    "native/scene.cu": "9ed645dea154636bb7ddce1324b7c14e7800e4b5f7d2a0e7d1f21e464d8b5a48",
+    "native/query.cu": "bffa784eb275c33943923185cbc474d836624055b1cf3013530dcec72cf09449",
+    "native/scene_params.h": "944acffcd287093e354b29dc0062dd70a3c15522c3005c7f38efd9a157c4125c",
+    "studio/render.py": "b786199d37b5882bf3371e29d6778be74bbaaeaed29ce5816ced9dd431dc699c",
+    "studio/pupil_sampling.py": "4f725e869dca4157a9b82124ef41107e791fcc9f9087a4697c0b88fb536d33b8",
+    "studio/reference_sampling.py": "6b4ccb3d0f05f03beac567d5a13ef8f1ad7fa964f173b4e0a0a59cab11100bb9",
+    "studio/lens_gpu.dll": "224ef9db98505071a3de2bc8feca00c058928899d87397481914caf80fd76357",
+    "studio/lens_scene.dll": "79da9120b5810bfe2e876829b2cd7d17e4a4e6dcacaa07a5ff55019c0e499d64",
+    "studio/query.ptx": "9cdad382aa83f5892d3610a3e6007cc3aff9beade37ffc44b8323524f9d72ec7"
+  }
+}

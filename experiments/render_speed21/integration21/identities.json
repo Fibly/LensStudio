@@ -1,0 +1,16 @@
+{
+  "base_source_sha256": "7d4eb2f7d4878c671784fa9bf0e8e0b849bb44c093615669192f0c67c4ff018b",
+  "disposition": "Rejected for default: whole-render and CPU overhead against the actual original runtime",
+  "files": {
+    "conditional-integration.patch": "1b813a1da723903670f6c267d3034a9a3e88e2d6ed077d8bda7add941485ea04",
+    "image_sampling.h": "35c435cef695362df85d5b57c39d52ddd25ef072044cb6af77f81f81a42f5bef",
+    "pupil_sampling.py": "0cffb0915139c1d1be75cf96990df4c7a9e14ebac92bd66d6ce37581cbbb1627",
+    "README.md": "31d424341aca8f81c48c184d64943c703152ca988ae3712f181c8fe2fbdab6c8"
+  },
+  "staged_snapshot_sha256": "4a011b04cfe432f7058cd8a77c7381ce1fe68e3e794d18fd5af122d7120b7594",
+  "preserved_runtime_sha256": {
+    "lens_gpu.dll": "b0f169875d0421daea7fa2b6bab791357a7e86fa1b23535142891860ab28fda5",
+    "lens_scene.dll": "1cecaeba359f01408922c6d4bc81a1131599812241349e65422230c9341ca97b",
+    "query.ptx": "ac647e229e09b9f9971e6937a9f22e58beeeaaf49dd501d46164dba66d7d54de"
+  }
+}

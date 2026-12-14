@@ -1,0 +1,23 @@
+[tool.ruff]
+target-version = "py313"
+line-length = 110
+exclude = ["build", "dist", ".build-tmp", "validation", ".venv"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "B006", "B008"]
+
+[tool.ruff.lint.flake8-bugbear]
+# QModelIndex is a Qt value object; invalid indexes are immutable defaults.
+extend-immutable-calls = ["PySide6.QtCore.QModelIndex"]
+
+[tool.mypy]
+python_version = "3.13"
+files = ["studio/contracts.py", "studio/session.py", "studio/fingerprints.py", "studio/validation.py", "studio/services"]
+follow_imports = "skip"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+faulthandler_timeout = 120

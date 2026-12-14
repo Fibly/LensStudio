@@ -1,0 +1,192 @@
+{
+ "project": {
+  "schema": 4,
+  "name": "Studio singlet",
+  "surfaces": [
+   {
+    "radius": 0.0,
+    "thickness": 0.0,
+    "aperture": 0.02,
+    "material": "Air",
+    "kind": "plane",
+    "conic": 0.0,
+    "coefficients": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "angle": 0.0,
+    "group": "",
+    "reflectance": [],
+    "uid": "chart-area-aperture",
+    "decenter": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tilt": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "coating": "",
+    "aperture_unbounded": false
+   }
+  ],
+  "materials": {
+   "Air": {
+    "name": "Air",
+    "formula": "constant",
+    "coefficients": [
+     1.0
+    ],
+    "wavelength_range": [
+     0.38,
+     0.78
+    ],
+    "catalog": "User",
+    "metadata": {},
+    "index_offset": 0.0,
+    "dispersion_offset": 0.0,
+    "absorption": [],
+    "thermooptic": {}
+   },
+   "Glass": {
+    "name": "Glass",
+    "formula": "constant",
+    "coefficients": [
+     1.5
+    ],
+    "wavelength_range": [
+     0.38,
+     0.78
+    ],
+    "catalog": "User",
+    "metadata": {},
+    "index_offset": 0.0,
+    "dispersion_offset": 0.0,
+    "absorption": [],
+    "thermooptic": {}
+   }
+  },
+  "sensor_distance": 25.0,
+  "sensor_offset": 0.0,
+  "sensor_width": 0.5,
+  "sensor_height": 0.375,
+  "wavelengths": [
+   0.4861327,
+   0.5875618,
+   0.6562725
+  ],
+  "fields": [
+   0.0,
+   5.0,
+   10.0
+  ],
+  "configurations": [
+   {
+    "name": "Wide",
+    "position": 0.0,
+    "groups": {}
+   },
+   {
+    "name": "Tele",
+    "position": 1.0,
+    "groups": {}
+   }
+  ],
+  "zoom": 0.0,
+  "preview": {
+   "scene": "Focus chart",
+   "distance": 1000.0,
+   "light_x": 0.1,
+   "light_y": 0.05,
+   "exposure": 0.0,
+   "mode": "Physical reference",
+   "render_samples": 1024,
+   "chart_width_mm": 20.0,
+   "chart_scale": 1.0
+  },
+  "optimization": {
+   "focal_target": 50.0,
+   "variables": []
+  },
+  "snapshots": {},
+  "adapters": {},
+  "provenance": {},
+  "focusing": {
+   "enabled": false,
+   "groups": [],
+   "samples": []
+  },
+  "jitter": {
+   "iterations": 300,
+   "seed": 42,
+   "radius_fraction": 0.1,
+   "glass_thickness_fraction": 0.1,
+   "air_gap_fraction": 0.15,
+   "max_new_aspheres": 2,
+   "asphere_penalty": 0.05,
+   "max_asphere_departure_mm": 0.05,
+   "min_edge_thickness_mm": 0.5,
+   "min_air_gap_mm": 0.05,
+   "max_surface_slope": 1.0,
+   "sample_grid": 11
+  },
+  "assemblies": [],
+  "analysis": {
+   "conjugate": "finite",
+   "fields": [],
+   "wavelength_weights": [],
+   "reference_wavelength": 0.5875618,
+   "backend": "auto",
+   "pupil_grid": 25,
+   "wave_pixels": 65
+  },
+  "stop_uid": null,
+  "tolerancing": {
+   "variables": [],
+   "compensators": [],
+   "trials": 100,
+   "seed": 42
+  },
+  "links": [],
+  "parameter_rules": [],
+  "constraints": {
+   "enabled": false
+  },
+  "motion": {
+   "enabled": false,
+   "focus_factor": 0.0,
+   "laws": []
+  },
+  "coatings": {},
+  "physics": {
+   "coatings": false,
+   "polarization": false,
+   "absorption": false,
+   "thermal": false,
+   "radiometry": false,
+   "temperature_C": 20.0,
+   "pressure_Pa": 101325.0
+  },
+  "sensor_response": {},
+  "barrel": {
+   "enabled": false,
+   "visible": true,
+   "sections": []
+  }
+ },
+ "source": "validation/render-qualification27/chart-area-reference-16",
+ "driver_sha256": "cde9abf3230aa7527ed378f3081157f042aba4df3e3aa4e4de321f0924c2b073",
+ "formula": "pixel-area average of integral_aperture L(41q-40s) D^2/r^4 dA"
+}

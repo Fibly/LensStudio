@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "name": "Achromatic doublet",
+  "surfaces": [
+    {
+      "radius": 40,
+      "thickness": 5,
+      "aperture": 10,
+      "material": "Crown",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": []
+    },
+    {
+      "radius": -30,
+      "thickness": 2,
+      "aperture": 10,
+      "material": "Flint",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": []
+    },
+    {
+      "radius": -100,
+      "thickness": 0,
+      "aperture": 10,
+      "material": "Air",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": []
+    }
+  ],
+  "materials": {
+    "Air": {
+      "name": "Air",
+      "formula": "constant",
+      "coefficients": [
+        1.0
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User"
+    },
+    "Glass": {
+      "name": "Glass",
+      "formula": "constant",
+      "coefficients": [
+        1.5
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User"
+    },
+    "Crown": {
+      "name": "Crown",
+      "formula": "cauchy",
+      "coefficients": [
+        1.5045838219473369,
+        0.004217377330415277
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User"
+    },
+    "Flint": {
+      "name": "Flint",
+      "formula": "cauchy",
+      "coefficients": [
+        1.5941420985012773,
+        0.00892689408444343
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User"
+    }
+  },
+  "sensor_distance": 63.19839859997282,
+  "sensor_width": 36.0,
+  "sensor_height": 24.0,
+  "wavelengths": [
+    0.4861327,
+    0.5875618,
+    0.6562725
+  ],
+  "fields": [
+    0.0,
+    5.0,
+    10.0
+  ],
+  "configurations": [
+    {
+      "name": "Wide",
+      "position": 0.0,
+      "groups": {}
+    },
+    {
+      "name": "Tele",
+      "position": 1.0,
+      "groups": {}
+    }
+  ],
+  "zoom": 0.0,
+  "preview": {
+    "scene": "Focus chart",
+    "distance": 2000.0,
+    "light_x": 0.1,
+    "light_y": 0.05,
+    "exposure": 4.666666666666667,
+    "mode": "Fast preview"
+  },
+  "optimization": {
+    "focal_target": 50.0,
+    "variables": []
+  },
+  "snapshots": {},
+  "adapters": {},
+  "provenance": {},
+  "focusing": {
+    "enabled": false,
+    "groups": [],
+    "samples": []
+  },
+  "jitter": {
+    "iterations": 300,
+    "seed": 42,
+    "radius_fraction": 0.1,
+    "glass_thickness_fraction": 0.1,
+    "air_gap_fraction": 0.15,
+    "max_new_aspheres": 2,
+    "asphere_penalty": 0.05,
+    "max_asphere_departure_mm": 0.05,
+    "min_edge_thickness_mm": 0.5,
+    "min_air_gap_mm": 0.05,
+    "max_surface_slope": 1.0,
+    "sample_grid": 11
+  }
+}

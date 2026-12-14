@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "name": "Anamorphic study",
+  "surfaces": [
+    {
+      "radius": 70,
+      "thickness": 4,
+      "aperture": 10,
+      "material": "Glass",
+      "kind": "cylinder",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": []
+    },
+    {
+      "radius": -70,
+      "thickness": 8,
+      "aperture": 10,
+      "material": "Air",
+      "kind": "cylinder",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": []
+    },
+    {
+      "radius": 45,
+      "thickness": 4,
+      "aperture": 10,
+      "material": "Glass",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": []
+    },
+    {
+      "radius": -45,
+      "thickness": 0,
+      "aperture": 10,
+      "material": "Air",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": []
+    }
+  ],
+  "materials": {
+    "Air": {
+      "name": "Air",
+      "formula": "constant",
+      "coefficients": [
+        1.0
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User"
+    },
+    "Glass": {
+      "name": "Glass",
+      "formula": "constant",
+      "coefficients": [
+        1.5
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User"
+    }
+  },
+  "sensor_distance": 35.21592315732265,
+  "sensor_width": 36.0,
+  "sensor_height": 24.0,
+  "wavelengths": [
+    0.4861327,
+    0.5875618,
+    0.6562725
+  ],
+  "fields": [
+    0.0,
+    5.0,
+    10.0
+  ],
+  "configurations": [
+    {
+      "name": "Wide",
+      "position": 0.0,
+      "groups": {}
+    },
+    {
+      "name": "Tele",
+      "position": 1.0,
+      "groups": {}
+    }
+  ],
+  "zoom": 0.0,
+  "preview": {
+    "scene": "Focus chart",
+    "distance": 2000.0,
+    "light_x": 0.1,
+    "light_y": 0.05,
+    "exposure": 3.3333333333333335,
+    "mode": "Fast preview"
+  },
+  "optimization": {
+    "focal_target": 50.0,
+    "variables": []
+  },
+  "snapshots": {},
+  "adapters": {},
+  "provenance": {},
+  "focusing": {
+    "enabled": false,
+    "groups": [],
+    "samples": []
+  },
+  "jitter": {
+    "iterations": 300,
+    "seed": 42,
+    "radius_fraction": 0.1,
+    "glass_thickness_fraction": 0.1,
+    "air_gap_fraction": 0.15,
+    "max_new_aspheres": 2,
+    "asphere_penalty": 0.05,
+    "max_asphere_departure_mm": 0.05,
+    "min_edge_thickness_mm": 0.5,
+    "min_air_gap_mm": 0.05,
+    "max_surface_slope": 1.0,
+    "sample_grid": 11
+  }
+}

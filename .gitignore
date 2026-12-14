@@ -1,0 +1,35 @@
+.venv/
+.build-tmp/
+build/
+__pycache__/
+.pytest_cache/
+.test-tmp/
+*.pyd
+*.dll
+*.ptx
+*.qsb
+*.obj
+*.lib
+*.exp
+dist/
+*.autosave
+
+training/
+reference-model*.json
+validation/
+optix7cache.db
+pytest-cache*/
+pytest-temp*/
+*.log
+.ruff_cache/
+.mypy_cache/
+*.lenspack
+
+# Local storage accounting and cleanup receipts
+/.storage-budget.json
+/.storage-guard-state.json
+/.storage-last-run.json
+/STORAGE-CLEANUP-*.txt
+
+# Default output of studio.cli --run and --batch
+/analysis-runs/

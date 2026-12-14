@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "lens_studio_bridge"
+version = "0.3.0"
+name = "Lens Studio Bridge"
+tagline = "Live link from Lens Studio to a Lens Sim camera"
+maintainer = "Lens Studio"
+type = "add-on"
+
+tags = ["Camera", "Render"]
+
+blender_version_min = "4.5.0"
+
+# Blender add-ons run on the GPL-licensed Blender Python API.
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+[permissions]
+network = "Receive lens designs from Lens Studio on this computer"
+files = "Write Lens Sim lens presets for the linked camera"

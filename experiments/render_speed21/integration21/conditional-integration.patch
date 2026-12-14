@@ -1,0 +1,261 @@
+--- a/studio/pupil_sampling.py
++++ b/studio/pupil_sampling.py
+@@ -13,6 +13,29 @@
+ 
+ UNIFORM_FRACTION=.05
+ _geometry={};_geometry_lock=threading.RLock();_GEOMETRY_BYTES=64*1024*1024
++
++
++def _conditional_coordinates(u,v,mass,cdf,radial):
++    """Invert a radial marginal and angular conditional of the same full PDF."""
++    angular=len(mass)//radial
++    rows=np.minimum(np.searchsorted(cdf[angular-1::angular],u,side='right'),radial-1)
++    first=rows*angular
++    lower=np.where(first>0,cdf[np.maximum(first-1,0)],0.)
++    row_mass=cdf[first+angular-1]-lower
++    target=lower+v*row_mass
++    bins=np.clip(np.searchsorted(cdf,target,side='right'),first,first+angular-1)
++    low=np.where(bins>0,cdf[np.maximum(bins-1,0)],0.)
++    x=(rows+(u-lower)/row_mass)/radial
++    y=(bins-first+(target-low)/mass[bins])/angular
++    # Keep rounded endpoints inside the selected cell, including non-power-of-2
++    # grids whose normalized boundaries are not exactly representable.
++    x=np.clip(x,rows/radial,np.nextafter((rows+1)/radial,0.))
++    y=np.clip(y,(bins-first)/angular,np.nextafter((bins-first+1)/angular,0.))
++    x=np.where(np.floor(x*radial)>rows,np.nextafter(x,0.),x)
++    y=np.where(np.floor(y*angular)>bins-first,np.nextafter(y,0.),y)
++    x=np.where(np.floor(x*radial)<rows,np.nextafter(x,1.),x)
++    y=np.where(np.floor(y*angular)<bins-first,np.nextafter(y,1.),y)
++    return x,y,mass[bins]*len(mass)
+ 
+ 
+ @dataclass(frozen=True)
+@@ -72,7 +95,7 @@
+                     _geometry[key]=(origins,result)
+         return result
+ 
+-    def sample(self,origins,u,v,importance=None):
++    def sample(self,origins,u,v,importance=None,*,conditional=False):
+         axis,ex,ey,cmin,omega=self.geometry(origins)
+         u=np.asarray(u);v=np.asarray(v);density=np.ones(len(origins))
+         if importance is not None:
+@@ -81,20 +104,27 @@
+             cdf=np.cumsum(mass,axis=-1);cdf[...,-1]=1.
+             angular_bins=n//importance.radial_bins
+             if probabilities.ndim==1:
+-                bins=np.minimum(np.searchsorted(cdf,u,side='right'),n-1)
+-                low=np.where(bins>0,cdf[np.maximum(0,bins-1)],0)
+-                u=(bins//angular_bins+(u-low)/mass[bins])/importance.radial_bins
+-                v=(bins%angular_bins+v)/angular_bins;density=mass[bins]*n
++                if conditional:
++                    u,v,density=_conditional_coordinates(u,v,mass,cdf,importance.radial_bins)
++                else:
++                    bins=np.minimum(np.searchsorted(cdf,u,side='right'),n-1)
++                    low=np.where(bins>0,cdf[np.maximum(0,bins-1)],0)
++                    u=(bins//angular_bins+(u-low)/mass[bins])/importance.radial_bins
++                    v=(bins%angular_bins+v)/angular_bins;density=mass[bins]*n
+             else:
+                 sw,sh=importance.sensor_size
+                 x=np.clip(np.floor((.5-origins[:,0]/sw)*12+.5).astype(int),0,12)
+                 y=np.clip(np.floor((origins[:,1]/sh+.5)*8+.5).astype(int),0,8);fields=y*13+x
+                 u=u.copy();v=v.copy()
+                 for field in np.unique(fields):
+-                    selected=fields==field;raw=u[selected];bins=np.minimum(np.searchsorted(cdf[field],raw,side='right'),n-1)
+-                    low=np.where(bins>0,cdf[field,np.maximum(0,bins-1)],0);probability=mass[field,bins]
+-                    u[selected]=(bins//angular_bins+(raw-low)/probability)/importance.radial_bins
+-                    v[selected]=(bins%angular_bins+v[selected])/angular_bins;density[selected]=probability*n
++                    selected=fields==field;raw=u[selected]
++                    if conditional:
++                        u[selected],v[selected],density[selected]=_conditional_coordinates(raw,v[selected],mass[field],cdf[field],importance.radial_bins)
++                    else:
++                        bins=np.minimum(np.searchsorted(cdf[field],raw,side='right'),n-1)
++                        low=np.where(bins>0,cdf[field,np.maximum(0,bins-1)],0);probability=mass[field,bins]
++                        u[selected]=(bins//angular_bins+(raw-low)/probability)/importance.radial_bins
++                        v[selected]=(bins%angular_bins+v[selected])/angular_bins;density[selected]=probability*n
+         cosine=1-u*(1-cmin);sine=np.sqrt(np.maximum(0,1-cosine*cosine));phi=2*np.pi*v
+         directions=axis*cosine[:,None]+(ex*np.cos(phi)[:,None]+ey*np.sin(phi)[:,None])*sine[:,None]
+         return np.ascontiguousarray(directions),density/omega
+@@ -455,7 +485,7 @@
+ def sample_rays(p,s,origins,sample=0,offset=0):
+     with _lock:importance,adaptive=importance_for(p,s)
+     u,v=random_coordinates(len(origins),sample,offset)
+-    directions,pdf=domain(s).sample(origins,u,v,importance)
++    directions,pdf=domain(s).sample(origins,u,v,importance,conditional=sample>=96)
+     factor=(s[-1,11]/s[0,10])**2*np.maximum(0,-directions[:,2])/pdf
+     return directions,np.ascontiguousarray(factor),{**adaptive,'sampler':'direct_solid_angle','uniform_fraction':UNIFORM_FRACTION,'importance_cached':importance is not None,'field_conditioned':bool(importance is not None and importance.probabilities.ndim==2),'importance_probabilities':importance.probabilities.tolist() if importance is not None and importance.probabilities.ndim==1 else None,'importance_radial_bins':importance.radial_bins if importance else 1,
+                              'intensity_units':'relative_irradiance','weighting':'sensor cosine / mixture solid-angle PDF * transmission * (n_sensor/n_object)^2',
+--- a/native/image_sampling.h
++++ b/native/image_sampling.h
+@@ -2,6 +2,30 @@
+ #include <cfloat>
+ HD inline unsigned sample_hash(unsigned x){x^=x>>16;x*=0x7feb352d;x^=x>>15;x*=0x846ca68b;x^=x>>16;return x;}
+ struct ImageSample {V origin,direction;double weight;};
++HD inline double sample_cell_coordinate(double value,int cell,int cells){
++ double lower=(double)cell/cells,upper=(cell+1.)/cells;
++ value=fmax(lower,value);
++ // Ordinary points need no endpoint operation. Power-of-two grids also have
++ // exact cell boundaries; only general grids need scaled-coordinate guards.
++ if(value>=upper)value=nextafter(upper,0.);
++ if(cells&(cells-1)){
++  if(floor(value*cells)>cell)value=nextafter(value,0.);
++  if(floor(value*cells)<cell)value=nextafter(value,1.);
++ }
++ return value;
++}
++HD inline double conditional_coordinates(double&u,double&v,const double*proposal,int bins,int radial){
++ int angular=bins/radial,lo=0,hi=radial;
++ while(lo<hi){int mid=(lo+hi)/2;if(u<proposal[(mid+1)*angular-1])hi=mid;else lo=mid+1;}
++ int row=min(lo,radial-1),first=row*angular;
++ double lower=first?proposal[first-1]:0.,row_mass=proposal[first+angular-1]-lower;
++ double target=lower+v*row_mass;lo=first;hi=first+angular;
++ while(lo<hi){int mid=(lo+hi)/2;if(target<proposal[mid])hi=mid;else lo=mid+1;}
++ int bin=min(lo,first+angular-1);double mass=proposal[bins+bin],low=bin?proposal[bin-1]:0.;
++ u=sample_cell_coordinate((row+(u-lower)/row_mass)/radial,row,radial);
++ v=sample_cell_coordinate((bin-first+(target-low)/mass)/angular,bin-first,angular);
++ return mass*bins;
++}
+ // A pixel's cone toward the pupil is the same for every sample, so a render may
+ // compute it once per pixel (PIXEL_CONE_VALUES doubles) and draw samples from it.
+ struct PixelCone {V o,axis,ex;double cmin;};
+@@ -27,8 +51,13 @@
+  V ey={axis.y*ex.z-axis.z*ex.y,axis.z*ex.x-axis.x*ex.z,axis.x*ex.y-axis.y*ex.x};
+  // Per-pixel Cranley-Patterson scramble of the two-dimensional R2 sequence.
+  unsigned h=sample_hash((unsigned)index);double u=fmod(((h&65535)+.5)/65536.+sample*.7548776662466927,1.),v=fmod(((h>>16)+.5)/65536.+sample*.5698402909980532,1.),density=1.;
+- if(bins>0){if(fields==117){int fx=max(0,min(12,(int)floor((.5-o.x/sw)*12+.5))),fy=max(0,min(8,(int)floor((o.y/sh+.5)*8+.5)));proposal+=(fy*13+fx)*(size_t)bins*2;}int lo=0,hi=bins;while(lo<hi){int mid=(lo+hi)/2;if(u<proposal[mid])hi=mid;else lo=mid+1;}int bin=lo<bins?lo:bins-1,angular=bins/radial;
++ if(bins>0){if(fields==117){int fx=max(0,min(12,(int)floor((.5-o.x/sw)*12+.5))),fy=max(0,min(8,(int)floor((o.y/sh+.5)*8+.5)));proposal+=(fy*13+fx)*(size_t)bins*2;}
++  // Preserve the first 96 total samples, including all early progressive frames.
++  // Proposal pilots use their own explicit uniform coordinates and stay unchanged.
++  if(sample>=96){density=conditional_coordinates(u,v,proposal,bins,radial);}else{
++  int lo=0,hi=bins;while(lo<hi){int mid=(lo+hi)/2;if(u<proposal[mid])hi=mid;else lo=mid+1;}int bin=lo<bins?lo:bins-1,angular=bins/radial;
+   double mass=proposal[bins+bin],low=bin?proposal[bin-1]:0.;u=(bin/angular+(u-low)/mass)/radial;v=(bin%angular+v)/angular;density=mass*bins;
++  }
+  }
+  double cosine=1-u*(1-cmin),sine=sqrt(fmax(0.,1-cosine*cosine)),phi=6.2831853071795864769*v;
+  double sp,cp;
+--- /dev/null
++++ b/tests/test_conditional_sampling21.py
+@@ -0,0 +1,124 @@
++"""Pupil inversion must preserve its density and the early preview sequence."""
++import numpy as np
++import pytest
++
++from studio import pupil_sampling as sampling
++
++
++def test_conditional_cell_inversion_matches_hand_derived_binary_probabilities():
++    # Four equal-area cells with probabilities 1/8, 1/8, 1/4 and 1/2.
++    mass = np.array([.125, .125, .25, .5])
++    u = np.array([0., .125, .625, .25])
++    v = np.array([0., .25, 1/6, 0.])
++    x, y, density = sampling._conditional_coordinates(u, v, mass, mass.cumsum(), 2)
++    np.testing.assert_allclose(x, [0., .25, .75, .5], rtol=0, atol=1e-15)
++    np.testing.assert_allclose(y, [0., .25, .25, 0.], rtol=0, atol=1e-15)
++    np.testing.assert_array_equal(density, [.5, .5, 1., 1.])
++
++
++@pytest.mark.parametrize('radial,angular', [(2, 3), (3, 4), (16, 16), (22, 3), (49, 5), (128, 8)])
++def test_conditional_boundary_points_stay_in_the_selected_pdf_cell(radial, angular):
++    mass = np.random.default_rng(214).random(radial*angular)
++    mass = .95*mass/mass.sum()+.05/len(mass)
++    cdf = mass.cumsum(); cdf[-1] = 1.
++    row_edges = cdf[angular-1::angular]
++    inputs = []
++    for row in range(radial):
++        low = row_edges[row-1] if row else 0.
++        high = row_edges[row]
++        for u in [low, np.nextafter(high, low)]:
++            for bin in range(row*angular, (row+1)*angular):
++                boundary = (cdf[bin]-low)/(high-low)
++                for v in [0., np.nextafter(1., 0.), min(boundary, np.nextafter(1., 0.))]:
++                    inputs.append((u, max(0., v)))
++    u, v = np.array(inputs).T
++    x, y, density = sampling._conditional_coordinates(u, v, mass, cdf, radial)
++    assert np.isfinite([x, y, density]).all()
++    assert np.all((x >= 0) & (x < 1) & (y >= 0) & (y < 1))
++    expected_row = np.minimum(np.searchsorted(row_edges, u, side='right'), radial-1)
++    np.testing.assert_array_equal(np.floor(x*radial).astype(int), expected_row)
++    output_cell = np.floor(x*radial).astype(int)*angular+np.floor(y*angular).astype(int)
++    np.testing.assert_array_equal(density, mass[output_cell]*len(mass))
++
++
++def test_conditional_distribution_keeps_uniform_support_and_matches_cell_mass():
++    learned = np.array([0., 0., 0., 0., 1., 0., 0., 2., 0., 0., 0., 0.])
++    mass = .95*learned/learned.sum()+.05/len(learned)
++    cdf = mass.cumsum(); cdf[-1] = 1.
++    uv = np.random.default_rng(712).random((200_000, 2))
++    u, v, density = sampling._conditional_coordinates(uv[:, 0], uv[:, 1], mass, cdf, 3)
++    cell = np.floor(u*3).astype(int)*4+np.floor(v*4).astype(int)
++    np.testing.assert_array_equal(density, mass[cell]*len(mass))
++    from scipy.stats import chisquare
++    expected = mass*len(uv); expected *= len(uv)/expected.sum()
++    assert chisquare(np.bincount(cell, minlength=len(mass)), expected).pvalue > .001
++
++
++def test_sample_rays_switches_after_96_samples_without_changing_pilot_default(monkeypatch):
++    from studio.model import example
++    from studio.optics import packed
++    p = example(); s = packed(p, p.wavelengths[0]); origins = sampling.sensor_origins(p, 3, 2)
++    calls = []
++    original = sampling.ConeDomain.sample
++    def record(self, origins, u, v, importance=None, *, conditional=False):
++        calls.append(conditional)
++        return original(self, origins, u, v, importance, conditional=conditional)
++    monkeypatch.setattr(sampling.ConeDomain, 'sample', record)
++    for sample in [0, 3, 24, 95, 96, 97, 384]:
++        sampling.sample_rays(p, s, origins, sample)
++    assert calls == [False, False, False, False, True, True, True]
++
++
++@pytest.mark.gpu
++def test_generated_cuda_directions_and_weights_match_the_complete_cpu_pdf():
++    import ctypes
++    from studio.model import example
++    from studio.optics import packed
++    from studio.render import GPU
++    p = example(); s = packed(p, p.wavelengths[0]); domain = sampling.domain(s)
++    origins = sampling.sensor_origins(p, 19, 13)
++    gpu = GPU()
++    try:
++        ptr, integer, real = ctypes.c_void_p, ctypes.c_int, ctypes.c_double
++        fn = gpu.lib.image_samples_context_gpu
++        fn.argtypes = [ptr,ptr,integer,integer,real,ptr,integer,integer,real,real,real,ctypes.c_uint,ptr]
++        fn.restype = integer
++        center = np.ascontiguousarray(domain.center)
++        for radial, angular in [(3,4), (22,3), (128,8)]:
++            importance = sampling.ImportanceDistribution(np.random.default_rng(radial).random(radial*angular), radial)
++            mass = .95*importance.probabilities+.05/(radial*angular)
++            cdf = mass.cumsum(); cdf[-1] = 1.
++            proposal = np.ascontiguousarray(np.r_[cdf,mass])
++            for sample in [0,95,96,1025]:
++                actual = np.empty((len(origins),7))
++                assert fn(gpu.handle,proposal.ctypes.data,len(mass),radial,domain.radius,center.ctypes.data,
++                          19,13,p.sensor_width,p.sensor_height,p.image_plane(),sample,actual.ctypes.data) == 0
++                u,v = sampling.random_coordinates(len(origins),sample)
++                directions,pdf = domain.sample(origins,u,v,importance,conditional=sample>=96)
++                expected = np.column_stack([origins,directions,np.maximum(0,-directions[:,2])/pdf])
++                np.testing.assert_allclose(actual,expected,rtol=3e-12,atol=1e-11)
++    finally:
++        gpu.close()
++
++
++@pytest.mark.gpu
++@pytest.mark.parametrize('sample', [95,96,1025])
++def test_conditional_optix_textured_cylinder_render_matches_independent_cpu(sample):
++    from studio.model import example
++    from studio.render import GPU
++    from studio.scene import MeshScene,render_scene
++    vertices = np.array([[[-400,-400,0],[400,-400,0],[-400,400,0]],
++                         [[400,400,0],[-400,400,0],[400,-400,0]]],float)
++    texture = np.linspace(0,1,12*12*3).reshape(12,12,3)
++    scene = MeshScene(vertices,np.tile([.7,.5,.3],(2,1)),
++                      np.array([[[0,0],[1,0],[0,1]],[[1,1],[0,1],[1,0]]],float),[texture,texture])
++    gpu = GPU()
++    try:
++        assert scene.handle, scene.backend_reason
++        p = example('Anamorphic study'); p.preview.update(subject_rotation_y=21.,subject_scale=1.7)
++        expected = render_scene(p,scene,47,31,sample,device=False)
++        actual,report = render_scene(p,scene,47,31,sample,gpu,diagnostics=True)
++        assert report['backend'] == 'CUDA / OptiX device rendering'
++        np.testing.assert_allclose(actual,expected,rtol=4e-4,atol=2e-5)
++    finally:
++        scene.close(); gpu.close()

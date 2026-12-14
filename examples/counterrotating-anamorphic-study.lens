@@ -1,0 +1,604 @@
+{
+  "schema": 4,
+  "name": "Counterrotating anamorphic study",
+  "surfaces": [
+    {
+      "radius": 500,
+      "thickness": 2,
+      "aperture": 10,
+      "material": "Glass",
+      "kind": "cylinder",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 45,
+      "group": "",
+      "reflectance": [],
+      "uid": "aafccac84adb4196a5e9e759227ebca4",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    },
+    {
+      "radius": 0,
+      "thickness": 3,
+      "aperture": 10,
+      "material": "Air",
+      "kind": "plane",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "7ec426a40457443080a582401ae7af3c",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    },
+    {
+      "radius": -500,
+      "thickness": 2,
+      "aperture": 10,
+      "material": "Glass",
+      "kind": "cylinder",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 45,
+      "group": "",
+      "reflectance": [],
+      "uid": "d58d4b92b9ef4f83893576bad382a696",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    },
+    {
+      "radius": 0,
+      "thickness": 8,
+      "aperture": 10,
+      "material": "Air",
+      "kind": "plane",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "8c008ce735c8436c8a353d0b6e38d9d9",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    },
+    {
+      "radius": 50,
+      "thickness": 5,
+      "aperture": 10,
+      "material": "Glass",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "99908de8ec414c7f89e9e73712a6001a",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    },
+    {
+      "radius": -50,
+      "thickness": 8,
+      "aperture": 10,
+      "material": "Air",
+      "kind": "sphere",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "c04f47c2f76744dc959cbbd1bd03eef9",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    },
+    {
+      "radius": 500,
+      "thickness": 2,
+      "aperture": 10,
+      "material": "Glass",
+      "kind": "cylinder",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 45,
+      "group": "",
+      "reflectance": [],
+      "uid": "aca512ece7a74b0a9859b5f33f921b4e",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    },
+    {
+      "radius": 0,
+      "thickness": 3,
+      "aperture": 10,
+      "material": "Air",
+      "kind": "plane",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "32653a1faaef4706b7316063eca9c8f6",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    },
+    {
+      "radius": -500,
+      "thickness": 2,
+      "aperture": 10,
+      "material": "Glass",
+      "kind": "cylinder",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 45,
+      "group": "",
+      "reflectance": [],
+      "uid": "1b3a882ab64a44c490bba68698c9ee8f",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    },
+    {
+      "radius": 0,
+      "thickness": 0,
+      "aperture": 10,
+      "material": "Air",
+      "kind": "plane",
+      "conic": 0.0,
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0.0,
+      "group": "",
+      "reflectance": [],
+      "uid": "55c7a9b729e24920bf2069279370b6e8",
+      "decenter": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coating": "",
+      "aperture_unbounded": false
+    }
+  ],
+  "materials": {
+    "Air": {
+      "name": "Air",
+      "formula": "constant",
+      "coefficients": [
+        1.0
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User",
+      "metadata": {},
+      "index_offset": 0.0,
+      "dispersion_offset": 0.0,
+      "absorption": [],
+      "thermooptic": {}
+    },
+    "Glass": {
+      "name": "Glass",
+      "formula": "constant",
+      "coefficients": [
+        1.5
+      ],
+      "wavelength_range": [
+        0.38,
+        0.78
+      ],
+      "catalog": "User",
+      "metadata": {},
+      "index_offset": 0.0,
+      "dispersion_offset": 0.0,
+      "absorption": [],
+      "thermooptic": {}
+    }
+  },
+  "sensor_distance": 36.62458743424747,
+  "sensor_offset": 0.0,
+  "sensor_width": 36.0,
+  "sensor_height": 24.0,
+  "wavelengths": [
+    0.4861327,
+    0.5875618,
+    0.6562725
+  ],
+  "fields": [
+    0.0,
+    5.0,
+    10.0
+  ],
+  "configurations": [
+    {
+      "name": "Wide",
+      "position": 0.0,
+      "groups": {}
+    },
+    {
+      "name": "Tele",
+      "position": 1.0,
+      "groups": {}
+    }
+  ],
+  "zoom": 0.0,
+  "preview": {
+    "scene": "Focus chart",
+    "distance": 2000.0,
+    "light_x": 0.1,
+    "light_y": 0.05,
+    "exposure": 4.333333333333333,
+    "mode": "Fast preview"
+  },
+  "optimization": {
+    "focal_target": 50.0,
+    "variables": []
+  },
+  "snapshots": {},
+  "adapters": {},
+  "provenance": {
+    "design_family": "Counterrotating cylindrical anamorphic study",
+    "source": "Original study geometry inspired by the mechanism topology in Gottschalk US3428398A; not a patent prescription or a corrected production lens",
+    "reference": "https://patents.google.com/patent/US3428398A/en",
+    "notes": "Independent equal-and-opposite rotary controls; evaluate full 2D ray performance across distance and rotation before claiming astigmatism correction."
+  },
+  "focusing": {
+    "enabled": false,
+    "groups": [],
+    "samples": []
+  },
+  "jitter": {
+    "iterations": 300,
+    "seed": 42,
+    "radius_fraction": 0.1,
+    "glass_thickness_fraction": 0.1,
+    "air_gap_fraction": 0.15,
+    "max_new_aspheres": 2,
+    "asphere_penalty": 0.05,
+    "max_asphere_departure_mm": 0.05,
+    "min_edge_thickness_mm": 0.5,
+    "min_air_gap_mm": 0.05,
+    "max_surface_slope": 1.0,
+    "sample_grid": 11
+  },
+  "assemblies": [],
+  "analysis": {
+    "conjugate": "finite",
+    "fields": [],
+    "wavelength_weights": [],
+    "reference_wavelength": 0.5875618,
+    "backend": "auto",
+    "pupil_grid": 25,
+    "wave_pixels": 65
+  },
+  "stop_uid": null,
+  "tolerancing": {
+    "variables": [],
+    "compensators": [],
+    "trials": 100,
+    "seed": 42
+  },
+  "links": [],
+  "parameter_rules": [],
+  "constraints": {
+    "enabled": false
+  },
+  "motion": {
+    "enabled": true,
+    "focus_factor": 0.0,
+    "laws": [
+      {
+        "type": "rotation",
+        "control": "front_corrector",
+        "min": 0.0,
+        "max": 45.0,
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "affected_uids": [
+          "aafccac84adb4196a5e9e759227ebca4",
+          "7ec426a40457443080a582401ae7af3c"
+        ]
+      },
+      {
+        "type": "rotation",
+        "control": "front_corrector",
+        "min": 0.0,
+        "max": -45.0,
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "affected_uids": [
+          "d58d4b92b9ef4f83893576bad382a696",
+          "8c008ce735c8436c8a353d0b6e38d9d9"
+        ]
+      },
+      {
+        "type": "rotation",
+        "control": "rear_corrector",
+        "min": 0.0,
+        "max": 45.0,
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "affected_uids": [
+          "aca512ece7a74b0a9859b5f33f921b4e",
+          "32653a1faaef4706b7316063eca9c8f6"
+        ]
+      },
+      {
+        "type": "rotation",
+        "control": "rear_corrector",
+        "min": 0.0,
+        "max": -45.0,
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "affected_uids": [
+          "1b3a882ab64a44c490bba68698c9ee8f",
+          "55c7a9b729e24920bf2069279370b6e8"
+        ]
+      }
+    ],
+    "controls": {
+      "front_corrector": {
+        "value": 0.0,
+        "label": "front_corrector",
+        "unit": "factor"
+      },
+      "rear_corrector": {
+        "value": 0.0,
+        "label": "rear_corrector",
+        "unit": "factor"
+      }
+    }
+  },
+  "coatings": {},
+  "physics": {
+    "coatings": false,
+    "polarization": false,
+    "absorption": false,
+    "thermal": false,
+    "radiometry": false,
+    "temperature_C": 20.0,
+    "pressure_Pa": 101325.0
+  },
+  "sensor_response": {},
+  "barrel": {
+    "enabled": false,
+    "visible": true,
+    "sections": []
+  }
+}

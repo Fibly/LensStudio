@@ -1,0 +1,91 @@
+{
+  "model_id": "lens-studio-jitter-pilot-v1",
+  "descriptor_version": 1,
+  "heads": [
+    "rms_spot",
+    "focal_length",
+    "focal_length_y",
+    "transmission",
+    "feasibility"
+  ],
+  "ensemble_members": 3,
+  "hidden_units": 64,
+  "training_records": 3750,
+  "pilot_records": 5000,
+  "feasible_records": 4741,
+  "training_family_count": 36,
+  "held_out_families": [
+    3,
+    4,
+    9,
+    14,
+    19,
+    20,
+    25,
+    30,
+    35,
+    36,
+    41,
+    46
+  ],
+  "weights_sha256": "939dc6a51add08626b737f7e9815aa24c669d330197b459b5b720411af369138",
+  "corpus_sha256": "75a206c454ffb91045dc9d113f98ef9bd730668d33fd7917cdfe662e71e00d1e",
+  "generator_source_sha256": "caa12e5f2c7fe59b95f4a04eb8efee7b29b55708b5246b28d0cbe97efd417d42",
+  "solver": "Independent FP64 CPU physical optical transport; actual 7-grid labels; no surrogate-generated targets",
+  "training": "NumPy tanh ensemble, masked objective regression and feasibility head, Adam; seed 882-884",
+  "split": "Complete generated prescription families, with all perturbations and condition variants grouped",
+  "coverage": {
+    "surfaces": [
+      2,
+      8
+    ],
+    "field_limit_deg": 6.0,
+    "wavelength_um": [
+      0.4861327,
+      0.6562725
+    ],
+    "distance_mm": [
+      1200.0,
+      6000.0
+    ]
+  },
+  "performance_admitted": false,
+  "qualification": {
+    "held_out_normalized_mse": [
+      0.7407189011573792,
+      0.5392448306083679,
+      0.5575644373893738
+    ],
+    "performance": "Held-out pilot fails verified quality target; guidance remains experimental and off by default",
+    "near_duplicate_audit": {
+      "records": 5000,
+      "held_out_families": [
+        3,
+        4,
+        9,
+        14,
+        19,
+        20,
+        25,
+        30,
+        35,
+        36,
+        41,
+        46
+      ],
+      "cross_split_near_duplicate_pairs": 0,
+      "nearest_cross_split_log_distance": 0.3128463004710256,
+      "rule": "Same complete surface count/order and curvature signs; every radius, thickness, aperture, (reference index minus one), chromatic index span and sensor distance within 2% multiplicatively. All perturbations and infeasible records included. Conditions and random UIDs excluded.",
+      "passed": true,
+      "limits": "This numerical geometry audit does not classify all possible optically equivalent families."
+    },
+    "median_search_time_to_same_merit_speedup": 2.0437154403231794,
+    "median_verified_merit_improvement": 0.0,
+    "conventional_verified_feasibility": 1.0,
+    "guided_verified_feasibility": 1.0,
+    "limits": "Search time-to-merit is provisional; only finalists receive independent high-fidelity validation. Both runs use the same Quick budget. A definitive 2x time-to-verified-merit gate requires repeated validation at the threshold and is not inferred from predictions.",
+    "performance_admitted": false,
+    "experimental": true
+  },
+  "limits": "Pilot excludes alignment, aspheres/cylinders, structural changes, motion, barrel, coatings/polarization/absorption and wave/image/flare goals. No universal pretrained advantage is claimed."
+}

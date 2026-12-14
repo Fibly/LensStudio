@@ -1,0 +1,268 @@
+{
+  "project": {
+    "schema": 4,
+    "name": "Studio singlet",
+    "surfaces": [
+      {
+        "radius": 50.0,
+        "thickness": 10.0,
+        "aperture": 10.0,
+        "material": "Air",
+        "kind": "sphere",
+        "conic": 0.0,
+        "coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 0.0,
+        "group": "",
+        "reflectance": [
+          [
+            0.4,
+            0.5
+          ],
+          [
+            0.7,
+            0.5
+          ]
+        ],
+        "uid": "fold-caustic-0",
+        "decenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tilt": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "coating": "",
+        "aperture_unbounded": false
+      },
+      {
+        "radius": 0.0,
+        "thickness": 0.0,
+        "aperture": 20.0,
+        "material": "Air",
+        "kind": "plane",
+        "conic": 0.0,
+        "coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 0.0,
+        "group": "",
+        "reflectance": [
+          [
+            0.4,
+            0.5
+          ],
+          [
+            0.7,
+            0.5
+          ]
+        ],
+        "uid": "fold-caustic-1",
+        "decenter": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tilt": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "coating": "",
+        "aperture_unbounded": false
+      }
+    ],
+    "materials": {
+      "Air": {
+        "name": "Air",
+        "formula": "constant",
+        "coefficients": [
+          1.0
+        ],
+        "wavelength_range": [
+          0.38,
+          0.78
+        ],
+        "catalog": "User",
+        "metadata": {},
+        "index_offset": 0.0,
+        "dispersion_offset": 0.0,
+        "absorption": [],
+        "thermooptic": {}
+      },
+      "Glass": {
+        "name": "Glass",
+        "formula": "constant",
+        "coefficients": [
+          1.5
+        ],
+        "wavelength_range": [
+          0.38,
+          0.78
+        ],
+        "catalog": "User",
+        "metadata": {},
+        "index_offset": 0.0,
+        "dispersion_offset": 0.0,
+        "absorption": [],
+        "thermooptic": {}
+      }
+    },
+    "sensor_distance": 14.0,
+    "sensor_offset": 0.0,
+    "sensor_width": 1.0,
+    "sensor_height": 1.0,
+    "wavelengths": [
+      0.4861327,
+      0.5875618,
+      0.6562725
+    ],
+    "fields": [
+      0.0,
+      5.0,
+      10.0
+    ],
+    "configurations": [
+      {
+        "name": "Wide",
+        "position": 0.0,
+        "groups": {}
+      },
+      {
+        "name": "Tele",
+        "position": 1.0,
+        "groups": {}
+      }
+    ],
+    "zoom": 0.0,
+    "preview": {
+      "scene": "Flare bench",
+      "distance": 2000.0,
+      "light_x": 0.0,
+      "light_y": 0.0,
+      "exposure": 0.0,
+      "mode": "Fast preview",
+      "render_samples": 1024,
+      "reflection_order": 2
+    },
+    "optimization": {
+      "focal_target": 50.0,
+      "variables": []
+    },
+    "snapshots": {},
+    "adapters": {},
+    "provenance": {},
+    "focusing": {
+      "enabled": false,
+      "groups": [],
+      "samples": []
+    },
+    "jitter": {
+      "iterations": 300,
+      "seed": 42,
+      "radius_fraction": 0.1,
+      "glass_thickness_fraction": 0.1,
+      "air_gap_fraction": 0.15,
+      "max_new_aspheres": 2,
+      "asphere_penalty": 0.05,
+      "max_asphere_departure_mm": 0.05,
+      "min_edge_thickness_mm": 0.5,
+      "min_air_gap_mm": 0.05,
+      "max_surface_slope": 1.0,
+      "sample_grid": 11
+    },
+    "assemblies": [],
+    "analysis": {
+      "conjugate": "finite",
+      "fields": [],
+      "wavelength_weights": [],
+      "reference_wavelength": 0.5875618,
+      "backend": "auto",
+      "pupil_grid": 25,
+      "wave_pixels": 65
+    },
+    "stop_uid": null,
+    "tolerancing": {
+      "variables": [],
+      "compensators": [],
+      "trials": 100,
+      "seed": 42
+    },
+    "links": [],
+    "parameter_rules": [],
+    "constraints": {
+      "enabled": false
+    },
+    "motion": {
+      "enabled": false,
+      "focus_factor": 0.0,
+      "laws": []
+    },
+    "coatings": {},
+    "physics": {
+      "coatings": false,
+      "polarization": false,
+      "absorption": false,
+      "thermal": false,
+      "radiometry": false,
+      "temperature_C": 20.0,
+      "pressure_Pa": 101325.0
+    },
+    "sensor_response": {},
+    "barrel": {
+      "enabled": false,
+      "visible": true,
+      "sections": []
+    }
+  },
+  "checks": {
+    "frozen_core_sha256": "14ecdf917c8694512ec5d0956a301f8c77e86cdf1b5ae8dd3be46985178a3e8b",
+    "maximum_point_position_error_mm": 3.83026943495679e-15,
+    "turning_launch_radius_mm": 8.250289578184933,
+    "caustic_sensor_radius_mm": 0.22462990212843476,
+    "positive_and_negative_radial_jacobian": true
+  },
+  "selected": [
+    [
+      1,
+      0
+    ]
+  ],
+  "width": 64,
+  "height": 64,
+  "driver_sha256": "8d18eed7b65e82ac4ac760c1809b31790298655eeed106cd280644193c18dcac",
+  "formula": "rho(r)=r*(-R^2+2*(R-Z)*sqrt(R^2-r^2))/(R^2-2*r^2); integrate r dtheta dr over each sensor pixel",
+  "reference_completed": true,
+  "energy_partition_relative_error": 0.0,
+  "energy_per_channel": [
+    0.0625,
+    0.0625,
+    0.0625
+  ]
+}
